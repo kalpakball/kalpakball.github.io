@@ -16,6 +16,12 @@ html{-webkit-text-size-adjust:100%;background:#d5f0fa}body{margin:0;min-height:1
 .mi{display:block;width:64px;height:64px;margin:auto;border:3px solid #1a1822;border-radius:50%;box-sizing:border-box;background:#fff}.q{background:#b9bfcc;color:#5b6275;font-size:26px;line-height:58px;text-align:center}
 .fl .mi{width:76px;height:76px}#g .cl{grid-template-columns:repeat(4,1fr);gap:8px}#g .cb{border:0;background:none;padding:2px;min-height:88px;opacity:1;align-self:start}#g .cb small{font-size:11.5px;line-height:1.15;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word;letter-spacing:-.2px;color:var(--text-primary)}
 #g .on{background:#ffd34d}.st{font-size:44px;letter-spacing:4px;margin:8px 0 14px}.ro{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.ro .mi{margin:0;width:56px;height:56px}.ro .q{line-height:50px}
+#b.sm>svg{width:min(42vw,165px)}
+.ni{background:#23224a!important}.ni #s,.ni #l,.ni #p,.ni footer,.ni footer a,.ni .ep a{color:#fff}.ni #s small,.ni .ep small{color:#c9c8ea}.ni #i{color:#1a1822}
+.cu{margin-top:8px;display:grid;gap:6px}.cu p{display:flex;gap:10px;align-items:center;margin:0;padding:7px 12px;border-radius:12px;background:#38376b;color:#fff;font-size:15px;font-weight:600;line-height:1.3;text-align:left}.cu i{font-style:normal;font-size:19px}
+.ep{grid-column:1/-1;margin-top:6px;font-size:15px}.ep small{display:block;font-size:14px;font-weight:500}.ep a{display:inline-block;padding:10px 8px}
+.bo{display:flex;align-items:center;gap:10px;text-align:left;margin:4px 0 8px}.bf{width:84px;flex:none}.bf svg{display:block;width:84px}.bt{flex:1;min-width:0}.bt b{display:block;font-size:17px;margin-bottom:6px}.bt i{display:block;border-radius:8px;overflow:hidden}.hp{height:16px;border:2px solid #1a1822;background:#fff}.hp i{height:100%;background:#e0203a;border-radius:0;transition:width .3s}.tm{height:8px;margin-top:6px;background:#b9d9e6}.tm i{height:100%;width:100%;background:#1b7f9e}
+.bf .h{animation:none!important}
 </style>
 <div id="g"><div class="r"><button id="x" aria-label="🏠">🏠</button><span id="l"></span><span id="p"></span><button id="v" aria-label="Звук">🔊</button></div><div id="s" aria-live="polite"></div><div id="b"></div><div id="o"></div><div id="i" hidden></div><div id="n"></div></div>
 </main><footer><span id="ft"></span><br><a href="https://www.instagram.com/kalpakball/">Instagram</a> <a href="https://www.youtube.com/@KalpakBall">YouTube</a></footer><script>(function(){
@@ -639,10 +645,84 @@ function hat(k){var a=D[k][2].split(',');return '<g class="h"><g transform="tran
 var VO,VB={},VS;function voices(){return VO=VO||fetch('voices.json').then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){VO=0;return null})}function hush(){if(VS)try{VS.stop()}catch(e){}VS=0}function say(k,ok){if(!on||!C)return;var q=k;hush();voices().then(function(v){if(!v||!v.m[k])return;var id=v.m[k][ok?0:1];if(id&&id.pop)id=R(id);if(!id)return;function play(b){if(!on||cur!=q)return;hush();VS=C.createBufferSource();VS.buffer=b;VS.connect(C.destination);VS.start(C.currentTime+.25)}if(VB[id])return play(VB[id]);var s=atob(v.a[id]),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);C.decodeAudioData(u.buffer,function(b){VB[id]=b;play(b)},function(){})}).catch(function(){})}
 var C,on=1;function S(a,d,w,v){if(on)try{if(!C){if(navigator.audioSession)navigator.audioSession.type='playback';C=new(window.AudioContext||window.webkitAudioContext)()}C.resume();a.forEach(function(f,i){var o=C.createOscillator(),g=C.createGain(),t=C.currentTime+.02+i*d;o.type=w||'triangle';o.frequency.value=f;g.gain.setValueAtTime(v||.25,t);g.gain.exponentialRampToValueAtTime(.001,t+d*2);o.connect(g);g.connect(C.destination);o.start(t);o.stop(t+d*2)})}catch(e){}}
 $('v').onclick=function(){on=!on;if(!on)hush();this.textContent=on?'🔊':'🔇';S([660],.1)};
-function ball(f,m,k){var e=[-37,37].map(function(x){return m=='j'?'<path d="M'+(x-23)+'-6q23-60 46 0" fill="none" stroke="'+I+'" stroke-width="16" stroke-linecap="round"/><path d="M'+(x-23)+'-6q23-60 46 0" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>':'<ellipse cx="'+x+'" cy="-16" rx="22" ry="28" fill="#fff" stroke="'+I+'" stroke-width="5"/>'+(m=='a'?'<path d="M'+(x<0?'-64-50L-8-22V-50Z':'64-50L8-22V-50Z')+'" fill="'+I+'"/>':'')}).join('');
-$('b').innerHTML='<svg viewBox="-130 -182 260 298"><defs><clipPath id="ck"><circle r="100"/></clipPath></defs><ellipse cy="102" rx="90" ry="10" opacity=".25"/><g class="'+m+'"><g clip-path="url(#ck)">'+f.replace('<svg','<svg x="-101" y="-101" width="202" height="202"')+'</g><circle r="100" fill="none" stroke="'+I+'" stroke-width="7"/>'+e+(m?hat(k):'')+'</g></svg>'}
+function ball(f,m,k){$('b').innerHTML=bsvg(f,m,k)}
+function bsvg(f,m,k){var e=[-37,37].map(function(x){return m=='j'?'<path d="M'+(x-23)+'-6q23-60 46 0" fill="none" stroke="'+I+'" stroke-width="16" stroke-linecap="round"/><path d="M'+(x-23)+'-6q23-60 46 0" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>':'<ellipse cx="'+x+'" cy="-16" rx="22" ry="28" fill="#fff" stroke="'+I+'" stroke-width="5"/>'+(m=='a'?'<path d="M'+(x<0?'-64-50L-8-22V-50Z':'64-50L8-22V-50Z')+'" fill="'+I+'"/>':'')}).join('');
+return '<svg viewBox="-130 -182 260 298"><defs><clipPath id="ck"><circle r="100"/></clipPath></defs><ellipse cy="102" rx="90" ry="10" opacity=".25"/><g class="'+m+'"><g clip-path="url(#ck)">'+f.replace('<svg','<svg x="-101" y="-101" width="202" height="202"')+'</g><circle r="100" fill="none" stroke="'+I+'" stroke-width="7"/>'+e+(m?hat(k):'')+'</g></svg>'}
 var MAP;function world(){return MAP=MAP||fetch('map.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(t){var s=t.transform.scale,o=t.transform.translate,a=t.arcs.map(function(q){var x=0,y=0;return q.map(function(p){x+=p[0];y+=p[1];return[x*s[0]+o[0],-(y*s[1]+o[1])]})});return t.objects.countries.geometries.map(function(g){var d='';(g.type=='Polygon'?[g.arcs]:g.arcs).forEach(function(P){P.forEach(function(ring){var prev=null;ring.forEach(function(i){var l=i<0?a[~i].slice().reverse():a[i];l.forEach(function(p,j){if(prev&&!j)return;var cut=!prev||Math.abs(p[0]-prev[0])>180;d+=(cut?'M':'L')+p[0].toFixed(1)+' '+p[1].toFixed(1);prev=p})})})});return{id:+g.id,d:d}})}).catch(function(e){MAP=0;throw e})}
 function num(x){return String(x).replace(/\B(?=(\d{3})+$)/g,t('\u00a0',','))}
+
+/* ---------- shared bits for the extra modes ---------- */
+var TM=0,TQ=0,VT=0,WH='<svg viewBox="0 0 512 512"><path fill="#f3f3f8" d="M0 0h512v512H0z"/></svg>';
+var EP=[['kmXAaVkX-74',0],['T3wTAUL0VK4',Date.UTC(2026,11,30,23,5)],['govATwPiKDw',Date.UTC(2026,11,31,23,5)]];
+function share(b,x,url){function show(){b.textContent=url}if(navigator.share)navigator.share({text:x,url:url}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(x+' '+url).then(function(){b.textContent=t('Ссылка скопирована','Link copied')}).catch(show);else show()}
+function base(){return location.href.split(/[?#]/)[0]}
+function near(k,n){var a=MM([].concat.apply([],LV[CO[k]]).filter(function(x){return x!=k&&!clash(x,k)}));a.sort(function(x,y){return (Z[y][7]==Z[k][7])-(Z[x][7]==Z[k][7])});return MM(a.slice(0,n).concat(k))}
+function lost(again){clean();title(t('Флаги не загрузились. Проверь интернет.','The flags did not load. Check your internet.'));btn(t('Ещё раз','Try again'),again,'w')}
+function plural(x,a,b,c){var d=x%10,e=x%100;return x+' '+(d==1&&e!=11?a:d>1&&d<5&&(e<10||e>20)?b:c)}
+
+/* ---------- flag thief ---------- */
+function thiefSvg(k,m){return '<svg viewBox="-130 -132 260 250"><defs><clipPath id="cs"><circle cx="78" cy="58" r="34"/></clipPath></defs><ellipse cy="102" rx="90" ry="10" opacity=".35"/><g class="'+(m||'')+'"><circle r="100" fill="#12101c" stroke="#6c68a8" stroke-width="5"/>'+[-37,37].map(function(x){return '<ellipse cx="'+x+'" cy="-16" rx="22" ry="25" fill="#fff"/><path d="M'+(x<0?'-66-48L-6-16V-50Z':'66-48L6-16V-50Z')+'" fill="#12101c"/>'}).join('')+(k?'<g clip-path="url(#cs)">'+FL[k].replace('<svg','<svg x="44" y="24" width="68" height="68"')+'</g><circle cx="78" cy="58" r="34" fill="none" stroke="#fff" stroke-width="4"/>':'<text y="66" text-anchor="middle" font-size="56" font-weight="900" font-family="system-ui,sans-serif" fill="#ffd34d">?</text>')+'</g></svg>'}
+function night(){document.body.className='ni';$('b').className='sm'}
+function clues(k){var z=Z[k],p=+z[3],nb=(z[8].match(/../g)||[]).map(function(q){return N[q]}),a=[['🧭',t('Я живу здесь: ','I live here: ')+t(E,XE)[z[7]]],
+['👥',t('Нас ','There are ')+(p>=1?t(z[3].replace('.',',')+' млн человек',z[3]+' million of us'):p>=.001?t(num(Math.round(p*1000))+' тыс. человек',num(Math.round(p*1e6))+' of us'):t('меньше тысячи человек','under 1,000 of us'))],
+['💬','«'+J(k,0)+'»'],
+['🏡',nb.length?t(nb.length>1?'Мои соседи: ':'Мой сосед: ',nb.length>1?'My neighbours: ':'My neighbour: ')+nb.slice(0,4).join(', '):t('Соседей по суше у меня нет','I have no land borders')]];
+if(k=='to'||k=='tg')a.splice(2,1);if(EZ.indexOf(k)<0)a.push(['🏛️',t('Моя столица: ','My capital: ')+cp(k)]);return a}
+function thief(){clean();night();voices();var bst=get('thief',0);top3('🥷',bst?t('Рекорд: ','Best: ')+bst+'/40':'');title(t('Похититель флагов','The Flag Thief'),t('Ночью кто-то украл 8 флагов, и шарики побелели. Узнай по уликам, чьи они.','Someone stole 8 flags at night and the balls turned white. Use the clues to tell whose they are.'));
+var v=VT;all().then(function(){if(v!=VT)return;$('b').innerHTML=thiefSvg();btn(t('Начать расследование','Start the investigation'),heist,'w pri');btn(t('Меню','Menu'),home,'w');episodes()}).catch(function(){lost(thief)})}
+function episodes(){var d=document.createElement('div');d.className='ep';d.innerHTML='<small>'+t('Кто же он? Смотри мультик:','Who is he? Watch the cartoon:')+'</small> '+EP.filter(function(e){return Date.now()>e[1]}).map(function(e,i){return '<a target="_blank" rel="noopener" href="https://youtube.com/shorts/'+e[0]+'">▶ '+t('Серия ','Part ')+(i+1)+'</a>'}).join(' ');$('n').appendChild(d)}
+function heist(){S([220,262,196],.12);SEED=Math.random()*2147483647|0;var u=[],i=0,sc=0,back=[];[[0,24,2],[10,60,3],[30,120,2],[60,195,1]].forEach(function(r){MM(K.slice(r[0],r[1]).filter(function(k){return u.indexOf(k)<0})).slice(0,r[2]).forEach(function(k){u.push(k)})});
+function hud(){top3('🌙 '+(i+1)+'/8','⭐ '+sc)}
+function go(){var k=u[i],c=clues(k),s=1,done=0,o=near(k,3);clean();night();hud();$('g').setAttribute('data-q',k);title(t('Чей флаг украли?','Whose flag was stolen?'));ball(WH,' ',k);
+var d=document.createElement('div');d.className='cu';$('b').appendChild(d);
+function draw(){d.innerHTML=c.slice(0,s).map(function(x){return '<p><i>'+x[0]+'</i><span>'+x[1]+'</span></p>'}).join('');$('n').innerHTML='';if(s<c.length)btn('🔎 '+t('Ещё улика','One more clue')+' ('+(c.length-s)+')',function(){if(done)return;s++;S([440,550],.06);if(c[s-1][0]=='💬')say(k,1);draw()},'w','n')}draw();
+var bs=o.map(function(x){var b=btn(N[x],function(){if(done)return;done=1;var ok=x==k,g=ok?6-s:0;sc+=g;if(ok)back.push(k),take(k);hud();S(ok?[523,659,784]:[190,260,190,260,150],ok?.08:.09,ok?0:'square',ok?0:.09);
+bs.forEach(function(q){if(q.k==k)q.className='ok'});if(!ok)b.className='no';$('n').innerHTML='';
+if(ok){title(t('Флаг вернулся! +','The flag is back! +')+g+' ⭐',J(k,0));ball(FL[k],'j',k);say(k,1)}else{title(t('Вор сбежал!','The thief got away!'),t('Он унёс флаг: ','He took the flag of ')+N[k]);$('b').innerHTML=thiefSvg(k,'j')}
+btn(t('О стране','About'),function(){about(k,t('Дальше','Next'),next)},'','n');btn(t('Дальше','Next'),next,'pri','n')});b.k=x;return b})}
+function next(){i++;i<8?go():fin()}
+function fin(){clean();night();var bst=get('thief',0),r=sc>bst;if(r)put('thief',sc);top3('🥷',t('Рекорд: ','Best: ')+Math.max(bst,sc)+'/40');S(back.length>4?[523,659,784,1047,784,1047]:[523,440,349,262],.13);
+title(back.length==8?t('Все флаги дома!','All flags are home!'):back.length>4?t('Отличный сыщик!','Great detective!'):t('Вор пока хитрее тебя!','The thief is still smarter!'),t('Вернул флагов: ','Flags returned: ')+back.length+'/8<br>'+t('Очки: ','Score: ')+sc+'/40'+(r?' 🏅 '+t('рекорд!','new best!'):''));
+$('b').innerHTML='<div class="ro">'+u.map(function(k){return back.indexOf(k)<0?'<span class="mi" style="opacity:.55"></span>':mini(k)}).join('')+'</div>';
+btn(t('Новое дело','New case'),heist,'w pri');btn(t('Позвать друга','Tell a friend'),function(){share(this,t('Я вернул '+back.length+' из 8 украденных флагов. А ты сможешь?','I returned '+back.length+' of 8 stolen flags. Can you?'),base())});btn(t('Меню','Menu'),home);episodes()}
+go()}
+
+/* ---------- boss fight ---------- */
+var BO=['cn','de','eg','us','au'],BW=get('boss',[]),HP=10;
+function bossOpen(c){return passed(c)==LV[c].length}
+function bossIntro(c){clean();menuTop();voices();var k=BO[c];title('👑 '+t('Босс: ','Boss: ')+N[k],t('Отвечай быстрее, чем кончится время. Быстрый ответ бьёт вдвое сильнее!','Answer before time runs out. A quick answer hits twice as hard!'));
+var v=VT;all().then(function(){if(v!=VT)return;ball(FL[k],'a',k);btn('⚔️ '+t('В бой!','Fight!'),function(){boss(c)},'w pri');btn(t('К уровням','All levels'),function(){cont(c)},'w')}).catch(function(){lost(function(){bossIntro(c)})})}
+function boss(c){var B=BO[c],hp=HP,me=3,left=1,q=[],i=0,T=8000,ks=[].concat.apply([],LV[c]).filter(function(k){return k!=B});SEED=Math.random()*2147483647|0;S([196,196,262],.12);
+function hud(){top3(rep('❤️',me)+rep('🖤',3-me),'👑 '+hp+'/'+HP)}
+function strip(m,txt){return '<div class="bo"><span class="bf">'+bsvg(FL[B],m,B)+'</span><span class="bt"><b>'+(txt||N[B])+'</b><i class="hp"><i style="width:'+hp*100/HP+'%"></i></i><i class="tm"><i id="tm" style="width:'+Math.max(0,left/T*100)+'%"></i></i></span></div>'}
+function go(){if(hp<=0||me<=0)return fin();if(!q.length)q=MM(ks);var k=q.pop(),y='fbc'[i++%3],done=0,o=options(k,ks);left=T;if(y=='c'&&EZ.indexOf(k)>=0)y='f';clean();hud();$('g').setAttribute('data-q',k);$('b').className='sm';
+if(y=='c')title(cp(k),t('Чья это столица?','Whose capital is it?'));else if(y=='b'){title(N[k],t('Найди флаг','Find the flag'));$('o').className='fl'}else title(t('Кто это?','Who is this?'));
+$('b').innerHTML=strip('a')+(y=='f'?bsvg(FL[k],'',k):'');
+var bs=o.map(function(x,j){var b=btn(y=='b'?'':N[x],function(){hit(x==k,b)});if(y=='b'){b.innerHTML=mini(x);b.setAttribute('aria-label',t('Флаг ','Flag ')+(j+1))}b.k=x;return b});
+function hit(ok,b){if(done)return;done=1;clearInterval(TM);var fast=ok&&left>T*.6,d=ok?fast?2:1:0;hp=Math.max(0,hp-d);if(ok)take(k);else me--;hud();S(ok?fast?[523,784,1047]:[523,784]:[190,150],.08,ok?0:'square',ok?0:.09);
+bs.forEach(function(z){if(z.k==k)z.className='ok'});if(b&&!ok)b.className='no';
+title(ok?fast?t('Двойной удар! 💥💥','Double hit! 💥💥'):t('Попал! 💥','Hit! 💥'):b?t('Мимо!','Miss!'):t('Время вышло!','Time is up!'),ok?'':t('Это ','It was ')+N[k]);
+$('b').innerHTML=strip(ok?'a':'j',ok?D[B][7]:t('Ха-ха-ха!','Ha-ha-ha!'))+(y=='f'?bsvg(FL[k],ok?'j':'',k):'');if(ok&&(i%3==1||hp==0))say(B,0);
+TQ=setTimeout(go,ok?1100:2000)}
+var at=Date.now();TM=setInterval(function(){var w=Date.now();left-=Math.min(300,w-at);at=w;var e=$('tm');if(e)e.style.width=Math.max(0,left/T*100)+'%';if(left<=0)hit(false,null)},100)}
+function fin(){var w=hp<=0;clean();if(w){if(BW.indexOf(c)<0){BW.push(c);put('boss',BW)}take(B)}menuTop();S(w?[523,659,784,1047,784,1047]:[523,440,349,262],.13);
+title(w?t('Босс повержен! 👑','Boss defeated! 👑'):t('Босс победил!','The boss wins!'),w?N[B]+': «'+J(B,0)+'»':t('У него осталось жизней: ','Boss lives left: ')+hp+'<br>«'+J(B,1)+'»');ball(FL[B],w?'j':'a',B);say(B,w);
+if(w&&c+1<CN.length)btn(CN[c+1][2]+' '+cn(c+1),function(){cont(c+1)},'w pri');btn(t('Ещё раз','Play again'),function(){boss(c)},w?'':'pri');btn(t('К уровням','All levels'),function(){cont(c)})}
+all().then(go,function(){lost(function(){bossIntro(c)})})}
+
+/* ---------- flag of the day ---------- */
+function today(){var d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)}
+function dayState(){var s=get('day',{});return s.d==today()?s:{d:today(),x:[],f:0,r:s.f==1&&s.d==today()-1?s.r:0}}
+function daily(){voices();var d=today(),st=dayState();SEED=777+Math.floor(d/100);var k=MM(K.slice(0,100))[d%100];SEED=d;var o=near(k,5),tl=MM([0,1,2,3,4,5]);
+function save(){put('day',st)}
+function cover(n){return tl.slice(n).map(function(i){return '<rect x="'+(-101+i%3*68)+'" y="'+(i<3?-101:0)+'" width="68" height="101" fill="#8a90a3" stroke="#6b7186" stroke-width="3"/>'}).join('')}
+function paint(){clean();top3('📅 '+new Date().toLocaleDateString(t('ru-RU','en-US'),{day:'numeric',month:'long'}),'🔥 '+(st.r||0));
+if(st.f)return res();$('g').setAttribute('data-q',k);title(t('Флаг дня','Flag of the day'),st.x.length?t('Мимо! Открылся ещё кусочек','Miss! One more piece is open'):t('Один на всех. С каждой ошибкой открывается кусочек','The same for everyone. Each miss opens a piece'));
+$('b').innerHTML=bsvg(FL[k].replace(/<\/svg>\s*$/,'</svg>')+cover(st.x.length+1),'',k);
+o.forEach(function(x){var b=btn(N[x],function(){if(st.f||st.d!=today())return daily();if(x==k){st.f=1;st.r=(st.r||0)+1;take(k)}else{st.x.push(x);if(st.x.length==4){st.f=2;st.r=0}}save();S(x==k?[523,659,784,1047]:[190,150],.09,x==k?0:'square',x==k?0:.09);paint();if(st.f)say(k,st.f==1)});b.k=x;if(st.x.indexOf(x)>=0){b.disabled=true;b.className='no'}})}
+function res(){var n=st.x.length+1;title(st.f==1?t('Угадал с '+n+'-й попытки!','Got it on try '+n+'!'):t('Не угадал!','Not this time!'),N[k]+': «'+J(k,st.f==1?0:1)+'»<br>'+t('Новый флаг завтра','A new flag comes tomorrow'));ball(FL[k],st.f==1?'j':'a',k);
+btn('📣 '+t('Поделиться','Share'),function(){share(this,t('Флаг дня: ','Flag of the day: ')+rep('🟥',st.x.length)+(st.f==1?'🟩':'')+(st.r>1?' 🔥'+st.r:''),base())},'w pri');btn(t('О стране','About'),function(){about(k,t('Назад','Back'),daily)});btn(t('Меню','Menu'),home)}
+var v=VT;all().then(function(){if(v==VT)paint()}).catch(function(){lost(daily)})}
 /* ---------- helpers ---------- */
 var FL,AF,mode=0,n=0,h=5,used=[],row=0,tip=0,cur=0,CH=null,CHA=null,SEED=1,SEED0=1;
 function all(){return AF=AF||fetch('flags.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){return FL=j}).catch(function(e){AF=0;throw e})}
@@ -654,8 +734,9 @@ function put(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function btn(x,f,c,q){var b=document.createElement('button');b.textContent=x;b.className=c||'';b.onclick=f;$(q||'o').appendChild(b);return b}
 function rep(x,k){return k>0?x.repeat(k):''}
 function view(a){['s','b','o'].forEach(function(q){$(q).style.display=a?'none':''});$('i').hidden=!a;window.scrollTo(0,0)}
-function top3(a,b,home){$('l').textContent=a;$('p').textContent=b;$('x').style.visibility=home?'hidden':''}
-function clean(){cur=0;hush();$('g').removeAttribute('data-q');['s','b','o','n','i'].forEach(function(q){$(q).innerHTML=''});$('o').className='';view(0)}
+function top3(a,b,home){$('l').textContent=a;$('p').textContent=b;$('x').textContent=home?t('EN','RU'):'🏠';$('x').setAttribute('aria-label',home?t('English','Русский'):t('Меню','Menu'));$('x').onclick=home?function(){lang(t('en','ru'),1);window.scrollTo(0,0);MENU()}:MENU}
+var MENU=function(){home()};
+function clean(){cur=0;VT++;clearInterval(TM);clearTimeout(TQ);document.body.className='';$('b').className='';hush();$('g').removeAttribute('data-q');['s','b','o','n','i'].forEach(function(q){$(q).innerHTML=''});$('o').className='';view(0)}
 function title(a,b){$('s').innerHTML='<div>'+a+(b?'<small>'+b+'</small>':'')+'</div>'}
 
 /* ---------- trip data: continents, levels, stars, collection ---------- */
@@ -704,14 +785,16 @@ else title(t('Угадай страну!','Guess the Country!'));
 all().then(function(){if(!$('g').getAttribute('data-q')&&$('s').innerHTML&&$('home'))ball(FL.kg,' ','kg')}).catch(function(){});
 if(CH)btn('⚔️ '+t('Принять вызов','Accept the challenge'),function(){rec(CH.m,CH)},'w pri').id='home';
 var b=btn('🌍 '+t('Кругосветка','World trip'),trip,'w'+(CH?'':' pri'));if(!CH)b.id='home';
+btn('🥷 '+t('Похититель','Flag thief'),thief);var ds=dayState();btn('📅 '+t('Флаг дня','Daily flag')+(ds.f?' ✓':''),daily);
 btn('🏆 '+t('Флаги','Flags'),function(){rec(0)});btn('🏆 '+t('Столицы','Capitals'),function(){rec(1)});
-btn('🎈 '+t('Моя коллекция','My collection'),function(){coll(0)},'w');btn(t('English','Русский'),function(){lang(t('en','ru'),1);home()},'w')}
+btn('🎈 '+t('Моя коллекция','My collection'),function(){coll(0)},'w')}
 
 /* ---------- world trip ---------- */
 function trip(){clean();menuTop();title('🌍 '+t('Кругосветка','World trip'),t('Проходи уровни и открывай континенты','Pass levels to open new continents'));
-CN.forEach(function(x,c){var o=open(c),b=btn('',function(){if(o)cont(c)},'w li'+(o?'':' lk'));b.disabled=!o;b.innerHTML='<span>'+(o?x[2]:'🔒')+' '+cn(c)+'</span><small>'+(o?'⭐ '+stars(c)+'/'+LV[c].length*3:t('пройди ','pass ')+need(c-1)+t(' ур.: ',' levels: ')+cn(c-1))+'</small>'})}
+CN.forEach(function(x,c){var o=open(c),b=btn('',function(){if(o)cont(c)},'w li'+(o?'':' lk'));b.disabled=!o;b.innerHTML='<span>'+(o?x[2]:'🔒')+' '+cn(c)+'</span><small>'+(o?'⭐ '+stars(c)+'/'+LV[c].length*3+(BW.indexOf(c)<0?'':' 👑'):t('пройди ','pass ')+need(c-1)+t(' ур.: ',' levels: ')+cn(c-1))+'</small>'})}
 function cont(c){clean();menuTop();title(CN[c][2]+' '+cn(c),t('Без ошибок за уровень дают 3 звезды','A level with no mistakes gives 3 stars'));
 LV[c].forEach(function(x,l){var o=l==0||ST[sid(c,l-1)]>0,s=ST[sid(c,l)]||0,b=btn('',function(){level(c,l)},(o?'':'lk')+(o&&!s?' pri':''));b.disabled=!o;b.innerHTML=(o?t('Уровень ','Level ')+(l+1):'🔒 '+(l+1))+'<small>'+(o?rep('⭐',s)+rep('☆',3-s):'&nbsp;')+'</small>'});
+var bo=bossOpen(c),bb=btn('',function(){bossIntro(c)},'w bb'+(bo?BW.indexOf(c)<0?' pri':'':' lk'));bb.disabled=!bo;bb.innerHTML=(bo?'👑 ':'🔒 ')+t('Босс: ','Boss: ')+N[BO[c]]+'<small>'+(!bo?t('Пройди все уровни','Pass every level'):BW.indexOf(c)<0?t('Он тебя ждёт!','Waiting for you!'):t('Побеждён!','Defeated!'))+'</small>';
 btn(t('К континентам','All continents'),trip,'w','n')}
 function level(c,l){S([330,494,659],.07);voices();var ks=LV[c][l],i=0,bad=0;tip=1;SEED=Math.random()*2147483647|0;var from=[].concat.apply([],LV[c]);
 var w8=world().then(function(w){MW=w}).catch(function(){});
@@ -723,7 +806,7 @@ function go(){var q=qs[i];ask(q[0],q[1],options(q[0],from),hud,function(ok){if(!
 function fin(){var r=s(),id=sid(c,l),was=open(c+1<CN.length?c+1:c),old=ST[id]||0;if(r>old){ST[id]=r;put('stars',ST)}var now=open(c+1<CN.length?c+1:c);clean();menuTop();S(r?[523,659,784,1047,784,1047]:[523,440,349,262],.13);
 title(r?(r==3?t('Идеально!','Perfect!'):t('Уровень пройден!','Level complete!')):t('Почти!','So close!'),(r?t('Ошибок: ','Mistakes: ')+bad:t('Ошибок '+bad+', а можно не больше 4','Mistakes: '+bad+', the limit is 4'))+(now&&!was?'<br>🎉 '+t('Открылся новый континент: ','New continent unlocked: ')+cn(c+1):''));
 $('b').innerHTML='<div class="st">'+rep('⭐',r)+rep('☆',3-r)+'</div><div class="ro">'+ks.map(function(k){return GOT.indexOf(k)<0?'<span class="mi q">?</span>':mini(k)}).join('')+'</div>';
-if(r&&l+1<LV[c].length)btn(t('Следующий уровень','Next level'),function(){level(c,l+1)},'w pri');else if(r&&now&&c+1<CN.length)btn(CN[c+1][2]+' '+cn(c+1),function(){cont(c+1)},'w pri');
+if(r&&l+1<LV[c].length)btn(t('Следующий уровень','Next level'),function(){level(c,l+1)},'w pri');else if(r&&bossOpen(c)&&BW.indexOf(c)<0)btn('👑 '+t('Битва с боссом: ','Boss fight: ')+N[BO[c]],function(){bossIntro(c)},'w pri');else if(r&&now&&c+1<CN.length)btn(CN[c+1][2]+' '+cn(c+1),function(){cont(c+1)},'w pri');
 btn(t('Ещё раз','Play again'),function(){level(c,l)},r?'':'pri');btn(t('К уровням','All levels'),function(){cont(c)})}
 all().then(go,go)})}
 
@@ -746,12 +829,12 @@ var win=CHA&&n>CHA.n;S(r||win?[523,659,784,1047,784,1047]:[523,440,349,262],.13)
 title(CHA?(win?t('Ты победил друга!','You beat your friend!'):n==CHA.n?t('Ничья!','It is a draw!'):t('Друг пока впереди!','Your friend is ahead!')):n<6?t('Атлас по тебе скучает!','Your atlas misses you!'):n<16?t('Неплохо, путешественник!','Not bad, traveller!'):n<60?t('Ты знаешь мир!','You know the world!'):t('Легенда флагов!','Flag legend!'),
 (CHA?t('Ты '+n+', друг '+CHA.n,'You '+n+', friend '+CHA.n):t('Очки: ','Score: ')+n)+'<br>'+(r?t('Новый рекорд! ','New record! '):t('Рекорд: ','Record: ')+best[mode]));
 all().then(function(){ball(FL[used[used.length-1]],h?'j':'a',used[used.length-1])}).catch(function(){});
-var url=location.href.split(/[?#]/)[0]+'?d='+m+'-'+SEED0.toString(36)+'-'+sc;if(CHA)CH=null;
-btn('⚔️ '+t('Вызвать друга','Challenge a friend'),function(){var b=this,x=t((m?'Столицы':'Флаги')+': я набираю '+sc+'. А ты? Вопросы те же!','I scored '+sc+' in '+(m?'Capitals':'Flags')+'. Can you beat me? Same questions!');if(navigator.share)navigator.share({text:x,url:url}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(x+' '+url).then(function(){b.textContent=t('Ссылка скопирована','Link copied')}).catch(function(){b.textContent=url});else b.textContent=url},'w pri');
+var url=base()+'?d='+m+'-'+SEED0.toString(36)+'-'+sc;if(CHA)CH=null;
+btn('⚔️ '+t('Вызвать друга','Challenge a friend'),function(){var b=this,x=t((m?'Столицы':'Флаги')+': я набираю '+sc+'. А ты? Вопросы те же!','I scored '+sc+' in '+(m?'Capitals':'Flags')+'. Can you beat me? Same questions!');share(b,x,url)},'w pri');
 btn(t('Ещё раз','Play again'),function(){rec(m)});btn(t('Меню','Menu'),home)}
 
 (function(){var q=location.search.match(/[?&]d=([01])-([0-9a-z]{1,7})-(\d{1,3})(?!\d)/);if(q&&+q[3]<=195)CH={m:+q[1],s:parseInt(q[2],36)|0,n:+q[3]}})();
-$('x').onclick=home;home()})()
+home()})()
 </script>
 
 </body></html>
