@@ -24,7 +24,7 @@ html{-webkit-text-size-adjust:100%;background:#d5f0fa}body{margin:0;min-height:1
 .bf .h{animation:none!important}
 </style>
 <div id="g"><div class="r"><button id="x" aria-label="🏠">🏠</button><span id="l"></span><span id="p"></span><button id="v" aria-label="Звук">🔊</button></div><div id="s" aria-live="polite"></div><div id="b"></div><div id="o"></div><div id="i" hidden></div><div id="n"></div></div>
-</main><footer><span id="ft"></span><br><a href="https://www.instagram.com/kalpakball/">Instagram</a> <a href="https://www.youtube.com/@KalpakBall">YouTube</a></footer><script>(function(){
+</main><footer><span id="ft"></span><br><a href="https://www.instagram.com/kalpakball/">Instagram</a> <a href="https://www.youtube.com/@KalpakBall">YouTube</a><br><small id="fc"></small></footer><script>(function(){
 var N={},K=[],D={},L={es:['es-ES','¡Muy bien!','¡Ay, no!'],fr:['fr-FR','Très bien !','Mais non !'],ar:['ar-SA','أحسنت!','لا لا لا!'],en:['en-US','Well done!','Oh no! Wrong!'],pt:['pt-PT','Muito bem!','Não, não!']};`jp|Япония|band,ffffff,e0203a|Сугой! Аригато!|Нани?! Тут один круг!|ja-JP|すごい！|なに？！ちがう！
 fr|Франция|beret,2b2836|О-ля-ля! Мерси!|Круассан не получишь!|fr-FR|Oh là là ! Merci !|Non, non, non !
 de|Германия|brim,3f7a3a,26222e|Я! Я! Зер гут!|Найн! Найн! Найн!|de-DE|Ja! Ja! Sehr gut!|Nein! Nein! Nein!
@@ -609,7 +609,7 @@ ki|Kiribati|South Tarawa|I meet the New Year first!|You are late for the New Yea
 nr|Nauru|Yaren|You can walk around me in a day!|I am tiny, but that hurt!
 mh|Marshall Islands|Majuro|You sailed here by the stars!|You are off course!
 fm|Micronesia|Palikir|A giant stone coin for you!|You cannot even roll my coin away!
-pw|Palau|Ngerulmud|Swim with my jellyfish!|A jellyfish stung you!`.split('\n').forEach(function(x){x=x.split('|');V[x[0]]=x});K.forEach(function(k){RU[k]=N[k]});function t(a,b){return LG=='en'?b:a}function J(k,i){return t(D[k][3+i],V[k][3+i])}function cp(k){return t(Z[k][2],V[k][2])}function lang(l,save){LG=l;K.forEach(function(k){N[k]=t(RU[k],V[k][1])});document.documentElement.lang=l;document.title=t('Угадай страну','Guess the Country')+' — Kalpak Ball';document.getElementById('ft').textContent=t('Мультики про эти шарики:','Cartoons with these balls:');document.getElementById('v').setAttribute('aria-label',t('Звук','Sound'));if(save)try{localStorage.setItem('lang',l)}catch(e){}}(function(){var l=(location.search.match(/lang=(ru|en)/)||[])[1];try{l=l||localStorage.getItem('lang')}catch(e){}lang(l||(/^(ru|ky|kk|uz|tg|tk|be|uk)/.test(navigator.language||'')?'ru':'en'))})();
+pw|Palau|Ngerulmud|Swim with my jellyfish!|A jellyfish stung you!`.split('\n').forEach(function(x){x=x.split('|');V[x[0]]=x});K.forEach(function(k){RU[k]=N[k]});function t(a,b){return LG=='en'?b:a}function J(k,i){return t(D[k][3+i],V[k][3+i])}function cp(k){return t(Z[k][2],V[k][2])}function lang(l,save){LG=l;K.forEach(function(k){N[k]=t(RU[k],V[k][1])});document.documentElement.lang=l;document.title=t('Угадай страну','Guess the Country')+' — Kalpak Ball';document.getElementById('ft').textContent=t('Мультики про эти шарики:','Cartoons with these balls:');document.getElementById('fc').textContent=t('Мы считаем только число игроков: без cookies и личных данных.','We only count the number of players: no cookies, no personal data.');document.getElementById('v').setAttribute('aria-label',t('Звук','Sound'));if(save)try{localStorage.setItem('lang',l)}catch(e){}}(function(){var l=(location.search.match(/lang=(ru|en)/)||[])[1];try{l=l||localStorage.getItem('lang')}catch(e){}lang(l||(/^(ru|ky|kk|uz|tg|tk|be|uk)/.test(navigator.language||'')?'ru':'en'))})();
 var W=['it mx','in ir ne tj','ro td ad md','id mc','nl lu','ie ci','eg iq sy ye','sn ml gn cm','ru sk si rs','sv ni hn','co ec ve','jo ps sd kw ae','at lv','bh qa','so fm','ht li','no is fo'];var AR=['Кто я?','Угадай меня!','Как меня зовут?'],AE=['Who am I?','Guess me!','What is my name?'];
 var $=function(i){return document.getElementById(i)},R=function(a){return a[Math.floor(Math.random()*a.length)]},M=function(a){a=a.slice();for(var i=a.length;i>1;){var j=Math.floor(Math.random()*i--),t=a[i];a[i]=a[j];a[j]=t}return a},I='#1a1822',best=[0,0].map(function(q,i){try{return +localStorage.getItem('best'+i)||0}catch(e){return 0}}),mode=0,n,h,used;
 var P=function(d,c,x){return '<path d="'+d+'" fill="'+(c||'none')+'" '+(x||'')+'/>'},O=function(x,y,a,b,c){return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+a+'" ry="'+b+'" fill="'+c+'"/>'},X=function(a,f){return a.map(f).join('')};
@@ -651,10 +651,17 @@ return '<svg viewBox="-130 -182 260 298"><defs><clipPath id="ck"><circle r="100"
 var MAP;function world(){return MAP=MAP||fetch('map.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(t){var s=t.transform.scale,o=t.transform.translate,a=t.arcs.map(function(q){var x=0,y=0;return q.map(function(p){x+=p[0];y+=p[1];return[x*s[0]+o[0],-(y*s[1]+o[1])]})});return t.objects.countries.geometries.map(function(g){var d='';(g.type=='Polygon'?[g.arcs]:g.arcs).forEach(function(P){P.forEach(function(ring){var prev=null;ring.forEach(function(i){var l=i<0?a[~i].slice().reverse():a[i];l.forEach(function(p,j){if(prev&&!j)return;var cut=!prev||Math.abs(p[0]-prev[0])>180;d+=(cut?'M':'L')+p[0].toFixed(1)+' '+p[1].toFixed(1);prev=p})})})});return{id:+g.id,d:d}})}).catch(function(e){MAP=0;throw e})}
 function num(x){return String(x).replace(/\B(?=(\d{3})+$)/g,t('\u00a0',','))}
 
+/* ---------- player counter: GoatCounter, no cookies, no ids; ?me=1 stops counting on this device ---------- */
+var GC='kalpakball';
+function hit(p,ev){try{if(!GC||location.hostname!='kalpakball.github.io'||navigator.webdriver||localStorage.getItem('nostat'))return;
+var f=(location.search.match(/[?&]from=(yt|ig)\b/)||[])[1],r=ev?'':f?{yt:'YouTube',ig:'Instagram'}[f]:/[?&]d=/.test(location.search)?'Вызов друга':document.referrer.split(/[?#]/)[0];
+navigator.sendBeacon('https://'+GC+'.goatcounter.com/count?p='+encodeURIComponent(p)+'&t='+encodeURIComponent(ev?p:'Игра')+(ev?'&e=true':'')+(r?'&r='+encodeURIComponent(r):'')+'&s='+screen.width+'&rnd='+Math.random().toString(36).slice(2,7))}catch(e){}}
+function visit(){try{if(/[?&]me=1\b/.test(location.search))localStorage.setItem('nostat','1');var d=today(),a=+localStorage.getItem('first');if(!a)localStorage.setItem('first',a=d);hit('/');var n=d-a;hit(n<1?'Игрок: первый день':n<2?'Вернулся: на 2-й день':n<7?'Вернулся: на 3–7-й день':'Вернулся: через неделю и позже',1)}catch(e){}}
+
 /* ---------- shared bits for the extra modes ---------- */
 var TM=0,TQ=0,VT=0,WH='<svg viewBox="0 0 512 512"><path fill="#f3f3f8" d="M0 0h512v512H0z"/></svg>';
 var EP=[['kmXAaVkX-74',0],['T3wTAUL0VK4',Date.UTC(2026,11,30,23,5)],['govATwPiKDw',Date.UTC(2026,11,31,23,5)]];
-function share(b,x,url){function show(){b.textContent=url}if(navigator.share)navigator.share({text:x,url:url}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(x+' '+url).then(function(){b.textContent=t('Ссылка скопирована','Link copied')}).catch(show);else show()}
+function share(b,x,url){hit('Нажал «Поделиться»',1);function show(){b.textContent=url}if(navigator.share)navigator.share({text:x,url:url}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(x+' '+url).then(function(){b.textContent=t('Ссылка скопирована','Link copied')}).catch(show);else show()}
 function base(){return location.href.split(/[?#]/)[0]}
 function near(k,n){var a=MM([].concat.apply([],LV[CO[k]]).filter(function(x){return x!=k&&!clash(x,k)}));a.sort(function(x,y){return (Z[y][7]==Z[k][7])-(Z[x][7]==Z[k][7])});return MM(a.slice(0,n).concat(k))}
 function lost(again){clean();title(t('Флаги не загрузились. Проверь интернет.','The flags did not load. Check your internet.'));btn(t('Ещё раз','Try again'),again,'w')}
@@ -671,7 +678,7 @@ if(k=='to'||k=='tg')a.splice(2,1);if(EZ.indexOf(k)<0)a.push(['🏛️',t('Моя
 function thief(){clean();night();voices();var bst=get('thief',0);top3('🥷',bst?t('Рекорд: ','Best: ')+bst+'/40':'');title(t('Похититель флагов','The Flag Thief'),t('Ночью кто-то украл 8 флагов, и шарики побелели. Узнай по уликам, чьи они.','Someone stole 8 flags at night and the balls turned white. Use the clues to tell whose they are.'));
 var v=VT;all().then(function(){if(v!=VT)return;$('b').innerHTML=thiefSvg();btn(t('Начать расследование','Start the investigation'),heist,'w pri');btn(t('Меню','Menu'),home,'w');episodes()}).catch(function(){lost(thief)})}
 function episodes(){var d=document.createElement('div');d.className='ep';d.innerHTML='<small>'+t('Кто же он? Смотри мультик:','Who is he? Watch the cartoon:')+'</small> '+EP.filter(function(e){return Date.now()>e[1]}).map(function(e,i){return '<a target="_blank" rel="noopener" href="https://youtube.com/shorts/'+e[0]+'">▶ '+t('Серия ','Part ')+(i+1)+'</a>'}).join(' ');$('n').appendChild(d)}
-function heist(){S([220,262,196],.12);SEED=Math.random()*2147483647|0;var u=[],i=0,sc=0,back=[];[[0,24,2],[10,60,3],[30,120,2],[60,195,1]].forEach(function(r){MM(K.slice(r[0],r[1]).filter(function(k){return u.indexOf(k)<0})).slice(0,r[2]).forEach(function(k){u.push(k)})});
+function heist(){hit('Режим: Похититель',1);S([220,262,196],.12);SEED=Math.random()*2147483647|0;var u=[],i=0,sc=0,back=[];[[0,24,2],[10,60,3],[30,120,2],[60,195,1]].forEach(function(r){MM(K.slice(r[0],r[1]).filter(function(k){return u.indexOf(k)<0})).slice(0,r[2]).forEach(function(k){u.push(k)})});
 function hud(){top3('🌙 '+(i+1)+'/8','⭐ '+sc)}
 function go(){var k=u[i],c=clues(k),s=1,done=0,o=near(k,3);clean();night();hud();$('g').setAttribute('data-q',k);title(t('Чей флаг украли?','Whose flag was stolen?'));ball(WH,' ',k);
 var d=document.createElement('div');d.className='cu';$('b').appendChild(d);
@@ -692,7 +699,7 @@ var BO=['cn','de','eg','us','au'],BW=get('boss',[]),HP=10;
 function bossOpen(c){return passed(c)==LV[c].length}
 function bossIntro(c){clean();menuTop();voices();var k=BO[c];title('👑 '+t('Босс: ','Boss: ')+N[k],t('Отвечай быстрее, чем кончится время. Быстрый ответ бьёт вдвое сильнее!','Answer before time runs out. A quick answer hits twice as hard!'));
 var v=VT;all().then(function(){if(v!=VT)return;ball(FL[k],'a',k);btn('⚔️ '+t('В бой!','Fight!'),function(){boss(c)},'w pri');btn(t('К уровням','All levels'),function(){cont(c)},'w')}).catch(function(){lost(function(){bossIntro(c)})})}
-function boss(c){var B=BO[c],hp=HP,me=3,left=1,q=[],i=0,T=8000,ks=[].concat.apply([],LV[c]).filter(function(k){return k!=B});SEED=Math.random()*2147483647|0;S([196,196,262],.12);
+function boss(c){hit('Режим: Босс',1);var B=BO[c],hp=HP,me=3,left=1,q=[],i=0,T=8000,ks=[].concat.apply([],LV[c]).filter(function(k){return k!=B});SEED=Math.random()*2147483647|0;S([196,196,262],.12);
 function hud(){top3(rep('❤️',me)+rep('🖤',3-me),'👑 '+hp+'/'+HP)}
 function strip(m,txt){return '<div class="bo"><span class="bf">'+bsvg(FL[B],m,B)+'</span><span class="bt"><b>'+(txt||N[B])+'</b><i class="hp"><i style="width:'+hp*100/HP+'%"></i></i><i class="tm"><i id="tm" style="width:'+Math.max(0,left/T*100)+'%"></i></i></span></div>'}
 function go(){if(hp<=0||me<=0)return fin();if(!q.length)q=MM(ks);var k=q.pop(),y='fbc'[i++%3],done=0,o=options(k,ks);left=T;if(y=='c'&&EZ.indexOf(k)>=0)y='f';clean();hud();$('g').setAttribute('data-q',k);$('b').className='sm';
@@ -713,7 +720,7 @@ all().then(go,function(){lost(function(){bossIntro(c)})})}
 /* ---------- flag of the day ---------- */
 function today(){var d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)}
 function dayState(){var s=get('day',{});return s.d==today()?s:{d:today(),x:[],f:0,r:s.f==1&&s.d==today()-1?s.r:0}}
-function daily(){voices();var d=today(),st=dayState();SEED=777+Math.floor(d/100);var k=MM(K.slice(0,100))[d%100];SEED=d;var o=near(k,5),tl=MM([0,1,2,3,4,5]);
+function daily(){hit('Режим: Флаг дня',1);voices();var d=today(),st=dayState();SEED=777+Math.floor(d/100);var k=MM(K.slice(0,100))[d%100];SEED=d;var o=near(k,5),tl=MM([0,1,2,3,4,5]);
 function save(){put('day',st)}
 function cover(n){return tl.slice(n).map(function(i){return '<rect x="'+(-101+i%3*68)+'" y="'+(i<3?-101:0)+'" width="68" height="101" fill="#8a90a3" stroke="#6b7186" stroke-width="3"/>'}).join('')}
 function paint(){clean();top3('📅 '+new Date().toLocaleDateString(t('ru-RU','en-US'),{day:'numeric',month:'long'}),'🔥 '+(st.r||0));
@@ -796,14 +803,14 @@ function cont(c){clean();menuTop();title(CN[c][2]+' '+cn(c),t('Без ошибо
 LV[c].forEach(function(x,l){var o=l==0||ST[sid(c,l-1)]>0,s=ST[sid(c,l)]||0,b=btn('',function(){level(c,l)},(o?'':'lk')+(o&&!s?' pri':''));b.disabled=!o;b.innerHTML=(o?t('Уровень ','Level ')+(l+1):'🔒 '+(l+1))+'<small>'+(o?rep('⭐',s)+rep('☆',3-s):'&nbsp;')+'</small>'});
 var bo=bossOpen(c),bb=btn('',function(){bossIntro(c)},'w bb'+(bo?BW.indexOf(c)<0?' pri':'':' lk'));bb.disabled=!bo;bb.innerHTML=(bo?'👑 ':'🔒 ')+t('Босс: ','Boss: ')+N[BO[c]]+'<small>'+(!bo?t('Пройди все уровни','Pass every level'):BW.indexOf(c)<0?t('Он тебя ждёт!','Waiting for you!'):t('Побеждён!','Defeated!'))+'</small>';
 btn(t('К континентам','All continents'),trip,'w','n')}
-function level(c,l){S([330,494,659],.07);voices();var ks=LV[c][l],i=0,bad=0;tip=1;SEED=Math.random()*2147483647|0;var from=[].concat.apply([],LV[c]);
+function level(c,l){hit('Режим: Кругосветка',1);S([330,494,659],.07);voices();var ks=LV[c][l],i=0,bad=0;tip=1;SEED=Math.random()*2147483647|0;var from=[].concat.apply([],LV[c]);
 var w8=world().then(function(w){MW=w}).catch(function(){});
 Promise.all([w8]).then(function(){var qs=MM(ks).map(function(k){return[k,'f']}).concat(MM(ks).map(function(k,j){var y=['b','m','c'][(j+l)%3];if(y=='c'&&EZ.indexOf(k)>=0)y='b';if(y=='m'&&!(MW&&MW.some(function(g){return g.id==+Z[k][1]})))y='b';return[k,y]}));
 function s(){return bad==0?3:bad<3?2:bad<5?1:0}
 function hud(){top3(rep('⭐',s())+rep('☆',3-s()),Math.min(i+1,qs.length)+'/'+qs.length)}
 function next(){i++;i<qs.length?go():fin()}
 function go(){var q=qs[i];ask(q[0],q[1],options(q[0],from),hud,function(ok){if(!ok)bad++;return ''},next)}
-function fin(){var r=s(),id=sid(c,l),was=open(c+1<CN.length?c+1:c),old=ST[id]||0;if(r>old){ST[id]=r;put('stars',ST)}var now=open(c+1<CN.length?c+1:c);clean();menuTop();S(r?[523,659,784,1047,784,1047]:[523,440,349,262],.13);
+function fin(){var r=s(),id=sid(c,l),was=open(c+1<CN.length?c+1:c),old=ST[id]||0;if(r)hit('Прошёл уровень',1);if(r>old){ST[id]=r;put('stars',ST)}var now=open(c+1<CN.length?c+1:c);clean();menuTop();S(r?[523,659,784,1047,784,1047]:[523,440,349,262],.13);
 title(r?(r==3?t('Идеально!','Perfect!'):t('Уровень пройден!','Level complete!')):t('Почти!','So close!'),(r?t('Ошибок: ','Mistakes: ')+bad:t('Ошибок '+bad+', а можно не больше 4','Mistakes: '+bad+', the limit is 4'))+(now&&!was?'<br>🎉 '+t('Открылся новый континент: ','New continent unlocked: ')+cn(c+1):''));
 $('b').innerHTML='<div class="st">'+rep('⭐',r)+rep('☆',3-r)+'</div><div class="ro">'+ks.map(function(k){return GOT.indexOf(k)<0?'<span class="mi q">?</span>':mini(k)}).join('')+'</div>';
 if(r&&l+1<LV[c].length)btn(t('Следующий уровень','Next level'),function(){level(c,l+1)},'w pri');else if(r&&bossOpen(c)&&BW.indexOf(c)<0)btn('👑 '+t('Битва с боссом: ','Boss fight: ')+N[BO[c]],function(){bossIntro(c)},'w pri');else if(r&&now&&c+1<CN.length)btn(CN[c+1][2]+' '+cn(c+1),function(){cont(c+1)},'w pri');
@@ -820,7 +827,7 @@ var EZ='sg mc dj lu sm va gt pa kw tn dz ad il ps gw st br mx sv';
 function left(){return K.filter(function(k){return used.indexOf(k)<0&&!(mode&&EZ.indexOf(k)>=0)})}
 function lvl(c){return c<20?23:c<45?50:c<80?76:K.length}
 function pool(){var z=lvl(used.length),b=left(),a=b.filter(function(k){return K.indexOf(k)<z});return a.length?a:b}
-function rec(m,ch){voices();S([330,494,659],.07);mode=m;CHA=ch||null;SEED0=SEED=ch?ch.s:1+Math.floor(Math.random()*2e9);n=0;h=5;row=0;tip=3;used=[];turn()}
+function rec(m,ch){hit(ch?'Режим: Вызов друга':m?'Режим: Столицы':'Режим: Флаги',1);voices();S([330,494,659],.07);mode=m;CHA=ch||null;SEED0=SEED=ch?ch.s:1+Math.floor(Math.random()*2e9);n=0;h=5;row=0;tip=3;used=[];turn()}
 function hudR(){top3(t('Жизни: ','Lives: ')+h+' ❤️',t('Очки: ','Score: ')+n)}
 function turn(){if(!h||!left().length)return end();var k=used.length?RR(pool()):RR(mode?['jp','ca','fr','it','kg']:['jp','ca','br','fr','it','kg']);used.push(k);var z=lvl(used.length-1);
 ask(k,mode?'c':'f',options(k,K.slice(0,Math.max(z,K.indexOf(k)+1))),hudR,function(ok){if(!ok){h--;row=0;return ''}n++;row++;if(row%5==0&&h<5){h++;return t('5 подряд! +1 жизнь ❤️','5 in a row! +1 life ❤️')}return ''},turn)}
@@ -834,7 +841,7 @@ btn('⚔️ '+t('Вызвать друга','Challenge a friend'),function(){var
 btn(t('Ещё раз','Play again'),function(){rec(m)});btn(t('Меню','Menu'),home)}
 
 (function(){var q=location.search.match(/[?&]d=([01])-([0-9a-z]{1,7})-(\d{1,3})(?!\d)/);if(q&&+q[3]<=195)CH={m:+q[1],s:parseInt(q[2],36)|0,n:+q[3]}})();
-home()})()
+home();visit()})()
 </script>
 
 </body></html>
