@@ -2,15 +2,22 @@
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Угадай страну — Kalpak Ball</title>
-<meta name="description" content="195 стран-шариков: угадай флаг или столицу. Угадал — похвалят на своём языке, ошибся — поругают!">
+<meta name="description" content="Кругосветка по 195 странам-шарикам: угадывай флаги, столицы и страны на карте, собирай коллекцию.">
 <meta property="og:title" content="Guess the Country / Угадай страну — Kalpak Ball"><meta property="og:description" content="195 countryballs. Get it right and they praise you, get it wrong and they scold you! / 195 стран-шариков."><meta property="og:type" content="website"><!--OG-->
 <meta name="theme-color" content="#1b9fc4"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Угадай страну">
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="manifest.json">
 <style>:root{--text-primary:#1a1822;--text-secondary:#4d5263;--surface-1:#fff;--border:#1a1822;--text-success:#13703a;--text-danger:#c01f2f}
 html{-webkit-text-size-adjust:100%;background:#d5f0fa}body{margin:0;min-height:100vh;box-sizing:border-box;padding:calc(12px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom));background:#d5f0fa;-webkit-tap-highlight-color:transparent}
 #g button{cursor:pointer}#g button.ok{background:#dff6e4}#g button.no{background:#fde3e4}footer{max-width:420px;margin:22px auto 0;text-align:center;font:500 14px/1.5 system-ui,-apple-system,sans-serif;color:#4d5263}footer a{color:#1a1822;display:inline-block;padding:8px 6px}</style></head><body>
-<main><style>#g{max-width:420px;margin:auto;color:var(--text-primary);text-align:center;font:700 17px/1.25 system-ui,sans-serif;-webkit-user-select:none;user-select:none}#g .r{display:flex;justify-content:space-between;font-size:17px}#g .r{align-items:center}#g #v{min-height:44px;min-width:48px}#s{min-height:54px;margin-top:8px;display:flex;align-items:center;justify-content:center;font-size:21px}#s small{display:block;font-size:15px;font-weight:500;color:var(--text-secondary)}#b svg{overflow:visible}#b>svg{display:block;width:min(66vw,250px);margin:auto}#o{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}#g button{min-height:56px;padding:6px;border:2px solid var(--border);border-radius:14px;background:var(--surface-1);color:var(--text-primary);font:inherit;touch-action:manipulation}#g .ok{border-color:var(--text-success);color:var(--text-success)}#g .no{border-color:var(--text-danger);color:var(--text-danger)}#g .w{grid-column:1/3}#n{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;min-height:56px}#i{text-align:left;font-weight:500;font-size:16px}#i h3{margin:10px 0;font-size:24px;text-align:center}#i svg{display:block;width:100%;border-radius:12px}#i p{margin:0;padding:9px 2px;border-bottom:1px solid var(--border)}#i b{display:block;font-size:14px;font-weight:500;color:var(--text-secondary)}#i small{display:block;margin-top:8px;color:var(--text-secondary);font-size:13px}@media(prefers-reduced-motion:no-preference){.j{animation:j .36s infinite}.a{animation:a .12s infinite}.h{animation:h .35s cubic-bezier(.3,1.6,.6,1)}@keyframes h{0%{transform:translateY(-120px)}}@keyframes j{50%{transform:translateY(-14px)}}@keyframes a{25%{transform:translate(-4px,1px)}75%{transform:translate(4px,-1px)}}}</style>
-<div id="g"><div class="r"><span id="l"></span><button id="v" aria-label="Звук">🔊</button><span id="p"></span></div><div id="s" aria-live="polite"></div><div id="b"></div><div id="o"></div><div id="i" hidden></div><div id="n"></div></div>
+<main><style>#g{max-width:420px;margin:auto;color:var(--text-primary);text-align:center;font:700 17px/1.25 system-ui,sans-serif;-webkit-user-select:none;user-select:none}#g .r{display:flex;justify-content:space-between;font-size:17px}#g .r{align-items:center}#g #v{min-height:44px;min-width:48px}#s{min-height:54px;margin-top:8px;display:flex;align-items:center;justify-content:center;font-size:21px}#s small{display:block;font-size:15px;font-weight:500;color:var(--text-secondary)}#b svg{overflow:visible}#b>svg{display:block;width:min(66vw,250px);margin:auto}#o{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}#g button{min-height:56px;padding:6px;border:2px solid var(--border);border-radius:14px;background:var(--surface-1);color:var(--text-primary);font:inherit;touch-action:manipulation}#g .ok{border-color:var(--text-success);color:var(--text-success)}#g .no{border-color:var(--text-danger);color:var(--text-danger)}#g .w{grid-column:1/3}#n{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;min-height:56px}#i{text-align:left;font-weight:500;font-size:16px}#i h3{margin:10px 0;font-size:24px;text-align:center}#i svg{display:block;width:100%;border-radius:12px}#i p{margin:0;padding:9px 2px;border-bottom:1px solid var(--border)}#i b{display:block;font-size:14px;font-weight:500;color:var(--text-secondary)}#i small{display:block;margin-top:8px;color:var(--text-secondary);font-size:13px}@media(prefers-reduced-motion:no-preference){.j{animation:j .36s infinite}.a{animation:a .12s infinite}.h{animation:h .35s cubic-bezier(.3,1.6,.6,1)}@keyframes h{0%{transform:translateY(-120px)}}@keyframes j{50%{transform:translateY(-14px)}}@keyframes a{25%{transform:translate(-4px,1px)}75%{transform:translate(4px,-1px)}}}#g .r{gap:8px}#g .r button{min-height:44px;min-width:46px;padding:0}#l{flex:1;text-align:left;white-space:nowrap}#p{white-space:nowrap}
+#b:empty{display:none}#b .mp{display:block;width:100%;border-radius:14px;overflow:hidden!important}
+#g .pri{background:#ffd34d}#g button:disabled{cursor:default}#g .lk{opacity:.55}#g button small{display:block;font-size:14px;font-weight:500;color:var(--text-secondary);margin-top:2px}
+#g .li{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;min-height:62px;font-size:19px;text-align:left}#g .li small{text-align:right;margin:0;font-size:15px;max-width:52%}
+.mi{display:block;width:64px;height:64px;margin:auto;border:3px solid #1a1822;border-radius:50%;box-sizing:border-box;background:#fff}.q{background:#b9bfcc;color:#5b6275;font-size:26px;line-height:58px;text-align:center}
+.fl .mi{width:76px;height:76px}#g .cl{grid-template-columns:repeat(4,1fr);gap:8px}#g .cb{border:0;background:none;padding:2px;min-height:88px;opacity:1;align-self:start}#g .cb small{font-size:11.5px;line-height:1.15;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word;letter-spacing:-.2px;color:var(--text-primary)}
+#g .on{background:#ffd34d}.st{font-size:44px;letter-spacing:4px;margin:8px 0 14px}.ro{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.ro .mi{margin:0;width:56px;height:56px}.ro .q{line-height:50px}
+</style>
+<div id="g"><div class="r"><button id="x" aria-label="🏠">🏠</button><span id="l"></span><span id="p"></span><button id="v" aria-label="Звук">🔊</button></div><div id="s" aria-live="polite"></div><div id="b"></div><div id="o"></div><div id="i" hidden></div><div id="n"></div></div>
 </main><footer><span id="ft"></span><br><a href="https://www.instagram.com/kalpakball/">Instagram</a> <a href="https://www.youtube.com/@KalpakBall">YouTube</a></footer><script>(function(){
 var N={},K=[],D={},L={es:['es-ES','¡Muy bien!','¡Ay, no!'],fr:['fr-FR','Très bien !','Mais non !'],ar:['ar-SA','أحسنت!','لا لا لا!'],en:['en-US','Well done!','Oh no! Wrong!'],pt:['pt-PT','Muito bem!','Não, não!']};`jp|Япония|band,ffffff,e0203a|Сугой! Аригато!|Нани?! Тут один круг!|ja-JP|すごい！|なに？！ちがう！
 fr|Франция|beret,2b2836|О-ля-ля! Мерси!|Круассан не получишь!|fr-FR|Oh là là ! Merci !|Non, non, non !
@@ -598,7 +605,7 @@ mh|Marshall Islands|Majuro|You sailed here by the stars!|You are off course!
 fm|Micronesia|Palikir|A giant stone coin for you!|You cannot even roll my coin away!
 pw|Palau|Ngerulmud|Swim with my jellyfish!|A jellyfish stung you!`.split('\n').forEach(function(x){x=x.split('|');V[x[0]]=x});K.forEach(function(k){RU[k]=N[k]});function t(a,b){return LG=='en'?b:a}function J(k,i){return t(D[k][3+i],V[k][3+i])}function cp(k){return t(Z[k][2],V[k][2])}function lang(l,save){LG=l;K.forEach(function(k){N[k]=t(RU[k],V[k][1])});document.documentElement.lang=l;document.title=t('Угадай страну','Guess the Country')+' — Kalpak Ball';document.getElementById('ft').textContent=t('Мультики про эти шарики:','Cartoons with these balls:');document.getElementById('v').setAttribute('aria-label',t('Звук','Sound'));if(save)try{localStorage.setItem('lang',l)}catch(e){}}(function(){var l=(location.search.match(/lang=(ru|en)/)||[])[1];try{l=l||localStorage.getItem('lang')}catch(e){}lang(l||(/^(ru|ky|kk|uz|tg|tk|be|uk)/.test(navigator.language||'')?'ru':'en'))})();
 var W=['it mx','in ir ne tj','ro td ad md','id mc','nl lu','ie ci','eg iq sy ye','sn ml gn cm','ru sk si rs','sv ni hn','co ec ve','jo ps sd kw ae','at lv','bh qa','so fm','ht li','no is fo'];var AR=['Кто я?','Угадай меня!','Как меня зовут?'],AE=['Who am I?','Guess me!','What is my name?'];
-var $=function(i){return document.getElementById(i)},R=function(a){return a[Math.floor(Math.random()*a.length)]},M=function(a){a=a.slice();for(var i=a.length;i>1;){var j=Math.floor(Math.random()*i--),t=a[i];a[i]=a[j];a[j]=t}return a},F={},I='#1a1822',best=[0,0].map(function(q,i){try{return +localStorage.getItem('best'+i)||0}catch(e){return 0}}),mode=0,n,h,used;
+var $=function(i){return document.getElementById(i)},R=function(a){return a[Math.floor(Math.random()*a.length)]},M=function(a){a=a.slice();for(var i=a.length;i>1;){var j=Math.floor(Math.random()*i--),t=a[i];a[i]=a[j];a[j]=t}return a},I='#1a1822',best=[0,0].map(function(q,i){try{return +localStorage.getItem('best'+i)||0}catch(e){return 0}}),mode=0,n,h,used;
 var P=function(d,c,x){return '<path d="'+d+'" fill="'+(c||'none')+'" '+(x||'')+'/>'},O=function(x,y,a,b,c){return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+a+'" ry="'+b+'" fill="'+c+'"/>'},X=function(a,f){return a.map(f).join('')};
 var H={
 kalp:function(){return P('M-62 0C-50-55-20-88 0-95 20-88 50-55 62 0Z','#fffdf5')+X([-28,0,28],function(x){return P('M'+x+'-32q-20-22 0-22 20 0 0 22',0,'stroke="#c8323a"')})+P('M-78 10Q0-40 78 10L66-14Q0-54-66-14Z','#26222e')+O(0,-100,5,8,'#26222e')},
@@ -632,26 +639,119 @@ function hat(k){var a=D[k][2].split(',');return '<g class="h"><g transform="tran
 var VO,VB={},VS;function voices(){return VO=VO||fetch('voices.json').then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){VO=0;return null})}function hush(){if(VS)try{VS.stop()}catch(e){}VS=0}function say(k,ok){if(!on||!C)return;var q=k;hush();voices().then(function(v){if(!v||!v.m[k])return;var id=v.m[k][ok?0:1];if(id&&id.pop)id=R(id);if(!id)return;function play(b){if(!on||cur!=q)return;hush();VS=C.createBufferSource();VS.buffer=b;VS.connect(C.destination);VS.start(C.currentTime+.25)}if(VB[id])return play(VB[id]);var s=atob(v.a[id]),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);C.decodeAudioData(u.buffer,function(b){VB[id]=b;play(b)},function(){})}).catch(function(){})}
 var C,on=1;function S(a,d,w,v){if(on)try{if(!C){if(navigator.audioSession)navigator.audioSession.type='playback';C=new(window.AudioContext||window.webkitAudioContext)()}C.resume();a.forEach(function(f,i){var o=C.createOscillator(),g=C.createGain(),t=C.currentTime+.02+i*d;o.type=w||'triangle';o.frequency.value=f;g.gain.setValueAtTime(v||.25,t);g.gain.exponentialRampToValueAtTime(.001,t+d*2);o.connect(g);g.connect(C.destination);o.start(t);o.stop(t+d*2)})}catch(e){}}
 $('v').onclick=function(){on=!on;if(!on)hush();this.textContent=on?'🔊':'🔇';S([660],.1)};
-var AF;function all(){return AF=AF||fetch('flags.json').then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(e){AF=0;throw e})}
-function load(k){return F[k]=F[k]||all().then(function(q){return q[k]}).catch(function(e){F[k]=0;throw e})}
 function ball(f,m,k){var e=[-37,37].map(function(x){return m=='j'?'<path d="M'+(x-23)+'-6q23-60 46 0" fill="none" stroke="'+I+'" stroke-width="16" stroke-linecap="round"/><path d="M'+(x-23)+'-6q23-60 46 0" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>':'<ellipse cx="'+x+'" cy="-16" rx="22" ry="28" fill="#fff" stroke="'+I+'" stroke-width="5"/>'+(m=='a'?'<path d="M'+(x<0?'-64-50L-8-22V-50Z':'64-50L8-22V-50Z')+'" fill="'+I+'"/>':'')}).join('');
 $('b').innerHTML='<svg viewBox="-130 -182 260 298"><defs><clipPath id="ck"><circle r="100"/></clipPath></defs><ellipse cy="102" rx="90" ry="10" opacity=".25"/><g class="'+m+'"><g clip-path="url(#ck)">'+f.replace('<svg','<svg x="-101" y="-101" width="202" height="202"')+'</g><circle r="100" fill="none" stroke="'+I+'" stroke-width="7"/>'+e+(m?hat(k):'')+'</g></svg>'}
-function hud(){$('l').textContent=t('Жизни: ','Lives: ')+'❤️'.repeat(h)+'🤍'.repeat(3-h);$('p').textContent=t('Очки: ','Score: ')+n}
-function btn(t,f,c,q){var b=document.createElement('button');b.textContent=t;b.className=c||'';b.onclick=f;$(q||'o').appendChild(b);return b}
-var EZ='sg mc dj lu sm va gt pa kw tn dz ad il ps gw st br mx sv';function left(){return K.filter(function(k){return used.indexOf(k)<0&&!(mode&&EZ.indexOf(k)>=0)})}
-function pool(){var z=used.length<8?23:used.length<22?50:used.length<45?76:K.length;var b=left(),a=b.filter(function(k){return K.indexOf(k)<z});return a.length?a:b}
-var cur;function next(){cur=0;hush();if(!h||!left().length)return end();show(R(pool()))}
-var GR='<svg viewBox="0 0 512 512"><path fill="#b9bfcc" d="M0 0h512v512H0z"/><text x="256" y="440" text-anchor="middle" font-size="190" font-weight="900" font-family="system-ui,sans-serif" fill="#5b6275">?</text></svg>';
-function view(a){['s','b','o'].forEach(function(q){$(q).style.display=a?'none':''});$('i').hidden=!a;window.scrollTo(0,0)}
 var MAP;function world(){return MAP=MAP||fetch('map.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(t){var s=t.transform.scale,o=t.transform.translate,a=t.arcs.map(function(q){var x=0,y=0;return q.map(function(p){x+=p[0];y+=p[1];return[x*s[0]+o[0],-(y*s[1]+o[1])]})});return t.objects.countries.geometries.map(function(g){var d='';(g.type=='Polygon'?[g.arcs]:g.arcs).forEach(function(P){P.forEach(function(ring){var prev=null;ring.forEach(function(i){var l=i<0?a[~i].slice().reverse():a[i];l.forEach(function(p,j){if(prev&&!j)return;var cut=!prev||Math.abs(p[0]-prev[0])>180;d+=(cut?'M':'L')+p[0].toFixed(1)+' '+p[1].toFixed(1);prev=p})})})});return{id:+g.id,d:d}})}).catch(function(e){MAP=0;throw e})}
 function num(x){return String(x).replace(/\B(?=(\d{3})+$)/g,t('\u00a0',','))}
-function about(k){var z=Z[k],p=+z[3],a=+z[4],nb=(z[8].match(/../g)||[]).map(function(q){return N[q]}),la=+z[5],lo=+z[6],zoom=0;view(1);$('n').innerHTML='';btn(t('Дальше','Next'),next,'w','n');
+/* ---------- helpers ---------- */
+var FL,AF,mode=0,n=0,h=5,used=[],row=0,tip=0,cur=0,CH=null,CHA=null,SEED=1,SEED0=1;
+function all(){return AF=AF||fetch('flags.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){return FL=j}).catch(function(e){AF=0;throw e})}
+function rnd(){SEED=SEED+0x6D2B79F5|0;var z=Math.imul(SEED^SEED>>>15,1|SEED);z=z+Math.imul(z^z>>>7,61|z)^z;return((z^z>>>14)>>>0)/4294967296}
+function RR(a){return a[Math.floor(rnd()*a.length)]}
+function MM(a){a=a.slice();for(var i=a.length;i>1;){var j=Math.floor(rnd()*i--),x=a[i];a[i]=a[j];a[j]=x}return a}
+function get(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function put(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function btn(x,f,c,q){var b=document.createElement('button');b.textContent=x;b.className=c||'';b.onclick=f;$(q||'o').appendChild(b);return b}
+function rep(x,k){return k>0?x.repeat(k):''}
+function view(a){['s','b','o'].forEach(function(q){$(q).style.display=a?'none':''});$('i').hidden=!a;window.scrollTo(0,0)}
+function top3(a,b,home){$('l').textContent=a;$('p').textContent=b;$('x').style.visibility=home?'hidden':''}
+function clean(){cur=0;hush();$('g').removeAttribute('data-q');['s','b','o','n','i'].forEach(function(q){$(q).innerHTML=''});$('o').className='';view(0)}
+function title(a,b){$('s').innerHTML='<div>'+a+(b?'<small>'+b+'</small>':'')+'</div>'}
+
+/* ---------- trip data: continents, levels, stars, collection ---------- */
+var CN=[['Азия','Asia','🐪',[11,0,15,17,3]],['Европа','Europe','🏰',[14,5,10,20,16,2]],['Африка','Africa','🦁',[9,4,1,13,19]],['Америка','The Americas','🌵',[8,12,6,18]],['Океания','Oceania','🌴',[7]]];
+var LV=CN.map(function(c){var a=[];c[3].forEach(function(r){K.forEach(function(k){if(+Z[k][7]==r)a.push(k)})});if(a.indexOf('kg')>0){a.splice(a.indexOf('kg'),1);a.unshift('kg')}var m=Math.round(a.length/6),o=[];for(var i=0;i<m;i++)o.push(a.slice(Math.round(i*a.length/m),Math.round((i+1)*a.length/m)));return o});
+var CO={};LV.forEach(function(c,i){c.forEach(function(l){l.forEach(function(k){CO[k]=i})})});
+var ST=get('stars',{}),GOT=get('got',[]).filter(function(k){return D[k]});
+function cn(c){return t(CN[c][0],CN[c][1])}
+function sid(c,l){return c+'-'+l}
+function passed(c){return LV[c].filter(function(x,l){return ST[sid(c,l)]>0}).length}
+function need(c){return Math.min(4,LV[c].length)}
+function open(c){return c==0||passed(c-1)>=need(c-1)&&open(c-1)}
+function stars(c){return LV[c].reduce(function(a,x,l){return a+(ST[sid(c,l)]||0)},0)}
+function total(){return LV.reduce(function(a,x,c){return a+stars(c)},0)}
+function take(k){if(GOT.indexOf(k)<0){GOT.push(k);put('got',GOT);return 1}return 0}
+function menuTop(home){top3('⭐ '+total(),'🎈 '+GOT.length+'/'+K.length,home)}
+
+/* ---------- one question ---------- */
+var GR='<svg viewBox="0 0 512 512"><path fill="#b9bfcc" d="M0 0h512v512H0z"/><text x="256" y="440" text-anchor="middle" font-size="190" font-weight="900" font-family="system-ui,sans-serif" fill="#5b6275">?</text></svg>';
+var AR=['Кто я?','Угадай меня!','Как меня зовут?'],AE=['Who am I?','Guess me!','What is my name?'],MW;
+function mini(k){return '<img alt="" class="mi" src="data:image/svg+xml,'+encodeURIComponent(FL[k])+'">'}
+function map(k,W1,H1){var z=Z[k],la=+z[5],lo=+z[6],full=W1>300,x=full?-180:Math.max(-180,Math.min(180-W1,lo-W1/2)),y=full?-84:-la-H1/2,q=W1/360;return '<svg class="mp" viewBox="'+[x,y,W1,H1].join(' ')+'"><rect x="-180" y="-110" width="360" height="220" fill="#8fd0f5"/>'+MW.map(function(g){return '<path d="'+g.d+'" fill="'+(g.id==+z[1]?'#e0203a':'#f3e6c0')+'" stroke="#8a7a50" stroke-width="'+.5*q+'"/>'}).join('')+'<circle cx="'+lo+'" cy="'+-la+'" r="'+(full?11:24)*q+'" fill="none" stroke="#e0203a" stroke-width="'+3*q+'"/>'+(full||!MW.some(function(g){return g.id==+z[1]})?'<circle cx="'+lo+'" cy="'+-la+'" r="'+2.5*q+'" fill="#e0203a" stroke="#fff" stroke-width="'+q+'"/>':'')+'</svg>'}
+function clash(a,b){return W.some(function(w){return w.indexOf(a)>=0&&w.indexOf(b)>=0})}
+function options(k,from){return MM(MM(from.filter(function(x){return x!=k&&!clash(x,k)})).slice(0,3).concat(k))}
+function ask(k,y,opts,hud,fin,next){
+all().then(function(){clean();hud();$('g').setAttribute('data-q',k);
+if(y=='f'){title(t(AR,AE)[Math.floor(Math.random()*3)]);ball(FL[k],'',k)}
+else if(y=='c'){$('s').innerHTML='<div><small>'+t('Моя столица','My capital is')+'</small>'+cp(k)+'</div>';ball(GR,'',k)}
+else if(y=='b'){$('s').innerHTML='<div><small>'+t('Найди мой флаг','Find my flag')+'</small>'+N[k]+'</div>';ball(GR,'',k);$('o').className='fl'}
+else{title(t('Какая это страна?','Which country is this?'));$('b').innerHTML=map(k,84,64)}
+var done=0,bs=opts.map(function(x,i){var b=btn(y=='b'?'':N[x],function(){if(done)return;done=1;$('n').innerHTML='';var ok=x==k,note=fin(ok),fresh=ok&&take(k);S(ok?(note?[523,659,784,1047,1319]:[523,659,784]):[190,260,190,260,150],ok?.08:.09,ok?0:'square',ok?0:.09);hud();
+title(D[k][ok?6:7],J(k,ok?0:1)+(note?'<br>'+note:fresh?'<br>'+t('Новый шарик в коллекции! 🎈','New ball in your collection! 🎈'):''));cur=k;say(k,ok);ball(FL[k],ok?'j':'a',k);bs.forEach(function(q){if(q.k==k)q.className='ok'});if(!ok)b.className='no';
+btn(t('О стране','About'),function(){about(k,t('Дальше','Next'),next)},'','n');btn(t('Дальше','Next'),next,'pri','n')});if(y=='b'){b.innerHTML=mini(x);b.setAttribute('aria-label',t('Флаг ','Flag ')+(i+1))}b.k=x;return b});
+if(tip>0)btn(t('Убрать два ответа','Remove two answers')+' ('+tip+')',function(){if(done)return;tip--;$('n').innerHTML='';M(bs.filter(function(q){return q.k!=k})).slice(0,2).forEach(function(q){q.disabled=true;q.style.opacity=.25})},'w','n')
+}).catch(function(){clean();title(t('Флаги не загрузились. Проверь интернет.','The flags did not load. Check your internet.'));btn(t('Ещё раз','Try again'),function(){ask(k,y,opts,hud,fin,next)},'w')})}
+
+/* ---------- about a country ---------- */
+function about(k,label,next){var z=Z[k],p=+z[3],a=+z[4],nb=(z[8].match(/../g)||[]).map(function(q){return N[q]}),zoom=0;hush();view(1);$('n').innerHTML='';btn(label,next,'w pri','n');
 $('i').innerHTML='<h3>'+N[k]+'</h3><div id="m"></div>'+[[t('Столица','Capital'),cp(k)],[t('Где находится','Where'),t(E,XE)[z[7]]],[t('Население','Population'),p>=1?t(z[3].replace('.',',')+' млн человек',z[3]+' million'):p>=.001?t(num(Math.round(p*1000))+' тыс. человек',num(Math.round(p*1e6))):t('меньше тысячи человек','under 1,000')],[t('Площадь','Area'),(a<10?t(String(a).replace('.',','),String(a)):num(a))+t(' км²',' km²')],[t('Соседи','Neighbours'),nb.length?nb.join(', '):t('Соседей по суше нет','No land borders')]].map(function(q){return '<p><b>'+q[0]+'</b>'+q[1]+'</p>'}).join('')+'<small>'+t('Нажми на карту, чтобы приблизить. Население: Всемирный банк, 2025.','Tap the map to zoom in. Population: World Bank, 2025.')+'</small>';
-world().then(function(w){if(!$('m'))return;function draw(){var W1=zoom?70:360,H1=zoom?46:142,x=zoom?Math.max(-180,Math.min(180-W1,lo-W1/2)):-180,y=zoom?-la-H1/2:-84,q=W1/360;$('m').innerHTML='<svg viewBox="'+[x,y,W1,H1].join(' ')+'"><rect x="-180" y="-110" width="360" height="220" fill="#8fd0f5"/>'+w.map(function(g){var me=g.id==+z[1];return '<path d="'+g.d+'" fill="'+(me?'#e0203a':'#f3e6c0')+'" stroke="#8a7a50" stroke-width="'+.5*q+'"/>'}).join('')+'<circle cx="'+lo+'" cy="'+-la+'" r="'+11*q+'" fill="none" stroke="#e0203a" stroke-width="'+3*q+'"/><circle cx="'+lo+'" cy="'+-la+'" r="'+2.5*q+'" fill="#e0203a" stroke="#fff" stroke-width="'+q+'"/></svg>'}draw();$('m').onclick=function(){zoom=!zoom;draw()}}).catch(function(){if($('m'))$('m').textContent=t('Карта не загрузилась.','The map did not load.')})}
-function show(k){load(k).then(function(f){used.push(k);load(R(pool().concat(k))).catch(function(){});hud();view(0);if(mode){$('s').innerHTML='<div><small>'+t('Моя столица','My capital is')+'</small>'+cp(k)+'</div>';ball(GR,'',k)}else{$('s').textContent=R(t(AR,AE));ball(f,'',k)}$('o').innerHTML=$('n').innerHTML='';var z=used.length<9?23:used.length<23?50:used.length<46?76:K.length,o=M(K.slice(0,z).filter(function(x){return x!=k&&!W.some(function(w){return w.indexOf(x)>=0&&w.indexOf(k)>=0})})).slice(0,3).concat(k),done=0,bs=M(o).map(function(x){var b=btn(N[x],function(){if(done)return;done=1;var ok=x==k;if(ok){n++;S([523,659,784],.08)}else{h--;S([190,260,190,260,150],.09,'square',.09)}hud();$('s').innerHTML='<div>'+D[k][ok?6:7]+'<small>'+J(k,ok?0:1)+'</small></div>';cur=k;say(k,ok);ball(f,ok?'j':'a',k);bs.forEach(function(q){if(q.k==k)q.className='ok'});if(!ok)b.className='no';btn(t('О стране','About'),function(){about(k)},'','n');btn(t('Дальше','Next'),next,'','n')});b.k=x;return b})}).catch(function(){$('s').textContent=t('Флаг не загрузился. Проверь интернет.','The flag did not load. Check your internet.');$('o').innerHTML='';$('n').innerHTML='';btn(t('Ещё раз','Try again'),function(){show(k)},'w')})}
-function menu(){btn(t('Флаги','Flags'),function(){mode=0;go()});btn(t('Столицы','Capitals'),function(){mode=1;go()})}function hello(){$('o').innerHTML='';hud();$('s').textContent=t('Угадай, кто я!','Guess who I am!');menu();btn(t('English','Русский'),function(){lang(t('en','ru'),1);hello()},'w')}
-function go(){voices();S([330,494,659],.07);n=0;h=3;used=[];show(R(mode?['jp','ca','fr','it','kg']:['jp','ca','br','fr','it','kg']))}
-function end(){view(0);$('n').innerHTML='';var r=n>best[mode];S(r?[523,659,784,1047,784,1047]:[523,440,349,262],.13);best[mode]=Math.max(best[mode],n);try{localStorage.setItem('best'+mode,best[mode])}catch(e){}$('s').textContent=(n<6?t('Атлас по тебе скучает!','Your atlas misses you!'):n<16?t('Неплохо, путешественник!','Not bad, traveller!'):n<60?t('Ты знаешь мир!','You know the world!'):t('Легенда флагов!','Flag legend!'))+t(' Очки: ',' Score: ')+n;$('p').textContent=(r?t('Новый рекорд: ','New record: '):t('Рекорд: ','Record: '))+best[mode];$('o').innerHTML='';menu();btn(t('Позвать друга','Challenge a friend'),function(){var m=t((mode?'Столицы':'Флаги')+': мой счёт '+n+' из '+(mode?176:195)+'. А ты?','I scored '+n+' of '+(mode?176:195)+' in '+(mode?'Capitals':'Flags')+'. Can you beat me?'),u=location.href.split(/[?#]/)[0],b=this;if(navigator.share)navigator.share({text:m,url:u}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(m+' '+u).then(function(){b.textContent=t('Ссылка скопирована','Link copied')}).catch(function(){b.textContent=u});else b.textContent=u},'w')}
-n=0;h=3;hello();load('kg').then(function(f){ball(f,' ','kg')}).catch(function(){})})()</script>
+world().then(function(w){MW=w;if(!$('m'))return;function draw(){$('m').innerHTML=zoom?map(k,70,46):map(k,360,142)}draw();$('m').onclick=function(){zoom=!zoom;draw()}}).catch(function(){if($('m'))$('m').textContent=t('Карта не загрузилась.','The map did not load.')})}
+
+/* ---------- home ---------- */
+function home(){clean();menuTop(1);
+if(CH){title(t('Тебе бросили вызов!','You are challenged!'),t('«'+(CH.m?'Столицы':'Флаги')+'», друг набрал '+CH.n+'. Побьёшь?',(CH.m?'Capitals':'Flags')+': your friend scored '+CH.n+'. Can you beat it?'))}
+else title(t('Угадай страну!','Guess the Country!'));
+all().then(function(){if(!$('g').getAttribute('data-q')&&$('s').innerHTML&&$('home'))ball(FL.kg,' ','kg')}).catch(function(){});
+if(CH)btn('⚔️ '+t('Принять вызов','Accept the challenge'),function(){rec(CH.m,CH)},'w pri').id='home';
+var b=btn('🌍 '+t('Кругосветка','World trip'),trip,'w'+(CH?'':' pri'));if(!CH)b.id='home';
+btn('🏆 '+t('Флаги','Flags'),function(){rec(0)});btn('🏆 '+t('Столицы','Capitals'),function(){rec(1)});
+btn('🎈 '+t('Моя коллекция','My collection'),function(){coll(0)},'w');btn(t('English','Русский'),function(){lang(t('en','ru'),1);home()},'w')}
+
+/* ---------- world trip ---------- */
+function trip(){clean();menuTop();title('🌍 '+t('Кругосветка','World trip'),t('Проходи уровни и открывай континенты','Pass levels to open new continents'));
+CN.forEach(function(x,c){var o=open(c),b=btn('',function(){if(o)cont(c)},'w li'+(o?'':' lk'));b.disabled=!o;b.innerHTML='<span>'+(o?x[2]:'🔒')+' '+cn(c)+'</span><small>'+(o?'⭐ '+stars(c)+'/'+LV[c].length*3:t('пройди ','pass ')+need(c-1)+t(' ур.: ',' levels: ')+cn(c-1))+'</small>'})}
+function cont(c){clean();menuTop();title(CN[c][2]+' '+cn(c),t('Без ошибок за уровень дают 3 звезды','A level with no mistakes gives 3 stars'));
+LV[c].forEach(function(x,l){var o=l==0||ST[sid(c,l-1)]>0,s=ST[sid(c,l)]||0,b=btn('',function(){level(c,l)},(o?'':'lk')+(o&&!s?' pri':''));b.disabled=!o;b.innerHTML=(o?t('Уровень ','Level ')+(l+1):'🔒 '+(l+1))+'<small>'+(o?rep('⭐',s)+rep('☆',3-s):'&nbsp;')+'</small>'});
+btn(t('К континентам','All continents'),trip,'w','n')}
+function level(c,l){S([330,494,659],.07);voices();var ks=LV[c][l],i=0,bad=0;tip=1;SEED=Math.random()*2147483647|0;var from=[].concat.apply([],LV[c]);
+var w8=world().then(function(w){MW=w}).catch(function(){});
+Promise.all([w8]).then(function(){var qs=MM(ks).map(function(k){return[k,'f']}).concat(MM(ks).map(function(k,j){var y=['b','m','c'][(j+l)%3];if(y=='c'&&EZ.indexOf(k)>=0)y='b';if(y=='m'&&!(MW&&MW.some(function(g){return g.id==+Z[k][1]})))y='b';return[k,y]}));
+function s(){return bad==0?3:bad<3?2:bad<5?1:0}
+function hud(){top3(rep('⭐',s())+rep('☆',3-s()),Math.min(i+1,qs.length)+'/'+qs.length)}
+function next(){i++;i<qs.length?go():fin()}
+function go(){var q=qs[i];ask(q[0],q[1],options(q[0],from),hud,function(ok){if(!ok)bad++;return ''},next)}
+function fin(){var r=s(),id=sid(c,l),was=open(c+1<CN.length?c+1:c),old=ST[id]||0;if(r>old){ST[id]=r;put('stars',ST)}var now=open(c+1<CN.length?c+1:c);clean();menuTop();S(r?[523,659,784,1047,784,1047]:[523,440,349,262],.13);
+title(r?(r==3?t('Идеально!','Perfect!'):t('Уровень пройден!','Level complete!')):t('Почти!','So close!'),(r?t('Ошибок: ','Mistakes: ')+bad:t('Ошибок '+bad+', а можно не больше 4','Mistakes: '+bad+', the limit is 4'))+(now&&!was?'<br>🎉 '+t('Открылся новый континент: ','New continent unlocked: ')+cn(c+1):''));
+$('b').innerHTML='<div class="st">'+rep('⭐',r)+rep('☆',3-r)+'</div><div class="ro">'+ks.map(function(k){return GOT.indexOf(k)<0?'<span class="mi q">?</span>':mini(k)}).join('')+'</div>';
+if(r&&l+1<LV[c].length)btn(t('Следующий уровень','Next level'),function(){level(c,l+1)},'w pri');else if(r&&now&&c+1<CN.length)btn(CN[c+1][2]+' '+cn(c+1),function(){cont(c+1)},'w pri');
+btn(t('Ещё раз','Play again'),function(){level(c,l)},r?'':'pri');btn(t('К уровням','All levels'),function(){cont(c)})}
+all().then(go,go)})}
+
+/* ---------- collection ---------- */
+function coll(c){clean();menuTop();var a=[].concat.apply([],LV[c]),g=a.filter(function(k){return GOT.indexOf(k)>=0}).length;title('🎈 '+cn(c)+': '+g+'/'+a.length,t('Угадай страну, и её шарик станет твоим','Guess a country to win its ball'));$('o').className='cl';
+all().then(function(){if(!$('o').classList.contains('cl')||$('o').childNodes.length)return;a.forEach(function(k){var o=GOT.indexOf(k)>=0,b=btn('',function(){about(k,t('К коллекции','Back to collection'),function(){coll(c)})},'cb');b.disabled=!o;b.innerHTML=(o?mini(k):'<span class="mi q">?</span>')+'<small>'+(o?N[k]:'')+'</small>'})}).catch(function(){});
+CN.forEach(function(x,j){var b=btn(x[2]+' '+cn(j),function(){coll(j)},j==c?'on':'','n')})}
+
+/* ---------- record mode and friend challenge ---------- */
+var EZ='sg mc dj lu sm va gt pa kw tn dz ad il ps gw st br mx sv';
+function left(){return K.filter(function(k){return used.indexOf(k)<0&&!(mode&&EZ.indexOf(k)>=0)})}
+function lvl(c){return c<20?23:c<45?50:c<80?76:K.length}
+function pool(){var z=lvl(used.length),b=left(),a=b.filter(function(k){return K.indexOf(k)<z});return a.length?a:b}
+function rec(m,ch){voices();S([330,494,659],.07);mode=m;CHA=ch||null;SEED0=SEED=ch?ch.s:1+Math.floor(Math.random()*2e9);n=0;h=5;row=0;tip=3;used=[];turn()}
+function hudR(){top3(t('Жизни: ','Lives: ')+h+' ❤️',t('Очки: ','Score: ')+n)}
+function turn(){if(!h||!left().length)return end();var k=used.length?RR(pool()):RR(mode?['jp','ca','fr','it','kg']:['jp','ca','br','fr','it','kg']);used.push(k);var z=lvl(used.length-1);
+ask(k,mode?'c':'f',options(k,K.slice(0,Math.max(z,K.indexOf(k)+1))),hudR,function(ok){if(!ok){h--;row=0;return ''}n++;row++;if(row%5==0&&h<5){h++;return t('5 подряд! +1 жизнь ❤️','5 in a row! +1 life ❤️')}return ''},turn)}
+function end(){clean();var r=n>best[mode],m=mode,sc=n;best[mode]=Math.max(best[mode],n);try{localStorage.setItem('best'+mode,best[mode])}catch(e){}menuTop();
+var win=CHA&&n>CHA.n;S(r||win?[523,659,784,1047,784,1047]:[523,440,349,262],.13);
+title(CHA?(win?t('Ты победил друга!','You beat your friend!'):n==CHA.n?t('Ничья!','It is a draw!'):t('Друг пока впереди!','Your friend is ahead!')):n<6?t('Атлас по тебе скучает!','Your atlas misses you!'):n<16?t('Неплохо, путешественник!','Not bad, traveller!'):n<60?t('Ты знаешь мир!','You know the world!'):t('Легенда флагов!','Flag legend!'),
+(CHA?t('Ты '+n+', друг '+CHA.n,'You '+n+', friend '+CHA.n):t('Очки: ','Score: ')+n)+'<br>'+(r?t('Новый рекорд! ','New record! '):t('Рекорд: ','Record: ')+best[mode]));
+all().then(function(){ball(FL[used[used.length-1]],h?'j':'a',used[used.length-1])}).catch(function(){});
+var url=location.href.split(/[?#]/)[0]+'?d='+m+'-'+SEED0.toString(36)+'-'+sc;if(CHA)CH=null;
+btn('⚔️ '+t('Вызвать друга','Challenge a friend'),function(){var b=this,x=t((m?'Столицы':'Флаги')+': я набираю '+sc+'. А ты? Вопросы те же!','I scored '+sc+' in '+(m?'Capitals':'Flags')+'. Can you beat me? Same questions!');if(navigator.share)navigator.share({text:x,url:url}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(x+' '+url).then(function(){b.textContent=t('Ссылка скопирована','Link copied')}).catch(function(){b.textContent=url});else b.textContent=url},'w pri');
+btn(t('Ещё раз','Play again'),function(){rec(m)});btn(t('Меню','Menu'),home)}
+
+(function(){var q=location.search.match(/[?&]d=([01])-([0-9a-z]{1,7})-(\d{1,3})(?!\d)/);if(q&&+q[3]<=195)CH={m:+q[1],s:parseInt(q[2],36)|0,n:+q[3]}})();
+$('x').onclick=home;home()})()
+</script>
 
 </body></html>
