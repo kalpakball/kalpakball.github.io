@@ -40,3 +40,8 @@ TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
 THIS SOFTWARE.
 
 
+voices (generated speech)
+
+Supertonic 3, Copyright (c) 2025 Supertone Inc., MIT License.
+Kokoro-82M, Apache License 2.0 (Chinese).
+Piper voices (MIT) trained on: Kazakh_TTS by ISSAI, CC BY 4.0; Talesyntese by the National Library of Norway, CC0; Amir by datacula.com, CC0; Talromur by Reykjavik University, CC BY 4.0; Festcat by UPC, CC BY-SA 3.0 ES; Google Nepali (OpenSLR 43), CC BY-SA 4.0.

@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Угадай страну — Kalpak Ball</title>
 <meta name="description" content="195 стран-шариков: угадай флаг или столицу. Угадал — похвалят на своём языке, ошибся — поругают!">
-<meta property="og:title" content="Угадай страну — Kalpak Ball"><meta property="og:description" content="195 стран-шариков. Угадал — похвалят, ошибся — поругают!"><meta property="og:type" content="website"><!--OG-->
+<meta property="og:title" content="Guess the Country / Угадай страну — Kalpak Ball"><meta property="og:description" content="195 countryballs. Get it right and they praise you, get it wrong and they scold you! / 195 стран-шариков."><meta property="og:type" content="website"><!--OG-->
 <meta name="theme-color" content="#1b9fc4"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Угадай страну">
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="manifest.json">
 <style>:root{--text-primary:#1a1822;--text-secondary:#4d5263;--surface-1:#fff;--border:#1a1822;--text-success:#13703a;--text-danger:#c01f2f}
@@ -11,7 +11,7 @@ html{-webkit-text-size-adjust:100%;background:#d5f0fa}body{margin:0;min-height:1
 #g button{cursor:pointer}#g button.ok{background:#dff6e4}#g button.no{background:#fde3e4}footer{max-width:420px;margin:22px auto 0;text-align:center;font:500 14px/1.5 system-ui,-apple-system,sans-serif;color:#4d5263}footer a{color:#1a1822;display:inline-block;padding:8px 6px}</style></head><body>
 <main><style>#g{max-width:420px;margin:auto;color:var(--text-primary);text-align:center;font:700 17px/1.25 system-ui,sans-serif;-webkit-user-select:none;user-select:none}#g .r{display:flex;justify-content:space-between;font-size:17px}#g .r{align-items:center}#g #v{min-height:44px;min-width:48px}#s{min-height:54px;margin-top:8px;display:flex;align-items:center;justify-content:center;font-size:21px}#s small{display:block;font-size:15px;font-weight:500;color:var(--text-secondary)}#b svg{overflow:visible}#b>svg{display:block;width:min(66vw,250px);margin:auto}#o{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}#g button{min-height:56px;padding:6px;border:2px solid var(--border);border-radius:14px;background:var(--surface-1);color:var(--text-primary);font:inherit;touch-action:manipulation}#g .ok{border-color:var(--text-success);color:var(--text-success)}#g .no{border-color:var(--text-danger);color:var(--text-danger)}#g .w{grid-column:1/3}#n{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;min-height:56px}#i{text-align:left;font-weight:500;font-size:16px}#i h3{margin:10px 0;font-size:24px;text-align:center}#i svg{display:block;width:100%;border-radius:12px}#i p{margin:0;padding:9px 2px;border-bottom:1px solid var(--border)}#i b{display:block;font-size:14px;font-weight:500;color:var(--text-secondary)}#i small{display:block;margin-top:8px;color:var(--text-secondary);font-size:13px}@media(prefers-reduced-motion:no-preference){.j{animation:j .36s infinite}.a{animation:a .12s infinite}.h{animation:h .35s cubic-bezier(.3,1.6,.6,1)}@keyframes h{0%{transform:translateY(-120px)}}@keyframes j{50%{transform:translateY(-14px)}}@keyframes a{25%{transform:translate(-4px,1px)}75%{transform:translate(4px,-1px)}}}</style>
 <div id="g"><div class="r"><span id="l"></span><button id="v" aria-label="Звук">🔊</button><span id="p"></span></div><div id="s" aria-live="polite"></div><div id="b"></div><div id="o"></div><div id="i" hidden></div><div id="n"></div></div>
-<script>(function(){
+</main><footer><span id="ft"></span><br><a href="https://www.instagram.com/kalpakball/">Instagram</a> <a href="https://www.youtube.com/@KalpakBall">YouTube</a></footer><script>(function(){
 var N={},K=[],D={},L={es:['es-ES','¡Muy bien!','¡Ay, no!'],fr:['fr-FR','Très bien !','Mais non !'],ar:['ar-SA','أحسنت!','لا لا لا!'],en:['en-US','Well done!','Oh no! Wrong!'],pt:['pt-PT','Muito bem!','Não, não!']};`jp|Япония|band,ffffff,e0203a|Сугой! Аригато!|Нани?! Тут один круг!|ja-JP|すごい！|なに？！ちがう！
 fr|Франция|beret,2b2836|О-ля-ля! Мерси!|Круассан не получишь!|fr-FR|Oh là là ! Merci !|Non, non, non !
 de|Германия|brim,3f7a3a,26222e|Я! Я! Зер гут!|Найн! Найн! Найн!|de-DE|Ja! Ja! Sehr gut!|Nein! Nein! Nein!
@@ -402,7 +402,202 @@ nr,520,Ярен,0.012,21,-1,167,7,
 mh,584,Маджуро,0.0363,181,9,168,7,
 fm,583,Паликир,0.114,702,7,158,7,
 pw,585,Нгерулмуд,0.0177,459,8,134,7,`.split('\n').forEach(function(x){x=x.split(',');Z[x[0]]=x});
-var W=['it mx','in ir ne tj','ro td ad md','id mc','nl lu','ie ci','eg iq sy ye','sn ml gn cm','ru sk si rs','sv ni hn','co ec ve','jo ps sd kw ae','at lv','bh qa','so fm','ht li','no is fo'];var A=['Кто я?','Угадай меня!','Как меня зовут?'];
+var XE='Eastern Asia,Eastern Africa,Eastern Europe,Western Asia,Western Africa,Western Europe,Caribbean,Oceania,North America,Northern Africa,Northern Europe,Central Asia,Central America,Central Africa,Central Europe,Southeast Asia,Southeast Europe,Southern Asia,South America,Southern Africa,Southern Europe'.split(','),V={},RU={},LG='en';`jp|Japan|Tokyo|Sugoi! Have some sushi!|Nani?! It is literally one circle!
+fr|France|Paris|Ooh la la! A croissant for you!|No croissant for you!
+de|Germany|Berlin|Correct. On time. Perfect.|My engineers are disappointed.
+it|Italy|Rome|Bellissimo! Take a pizza!|Pineapple pizza for you!
+ca|Canada|Ottawa|Sorry, but you are a genius!|Sorry, but that hurt my feelings.
+us|United States|Washington, D.C.|You win a free eagle!|I have FIFTY stars. How?!
+gb|United Kingdom|London|A cup of tea for you!|No tea for you!
+br|Brazil|Brasília|GOOOOAL!|Do you even watch football?!
+cn|China|Beijing|The panda approves!|My wall is visible, but not to you!
+in|India|New Delhi|Everybody dance!|No curry for you!
+kr|South Korea|Seoul|You get your own K-drama!|Go watch more K-drama!
+ch|Switzerland|Bern|As precise as my watches!|My flag is a SQUARE. Come on!
+tr|Turkey|Ankara|One kebab for the champion!|Kebab cancelled!
+se|Sweden|Stockholm|Meatballs are on me!|Build this shelf. No manual.
+ua|Ukraine|Kyiv|Borscht is on the table!|I ate all the borscht without you!
+gr|Greece|Athens|Opa! Smash the plates!|I invented the Olympics for this?!
+es|Spain|Madrid|Ole! Time for a siesta!|Siesta cancelled!
+mx|Mexico|Mexico City|Free tacos for you!|There is an EAGLE on me!
+ar|Argentina|Buenos Aires|Messi approves!|You made Messi sad!
+au|Australia|Canberra|The kangaroos are clapping!|Go hug a spider!
+ru|Russia|Moscow|My bear wants a handshake!|Even my bear is laughing!
+kg|Kyrgyzstan|Bishkek|I take off my kalpak to you!|My kalpak is offended!
+kz|Kazakhstan|Astana|Beshbarmak is ready!|I am HUGE. How did you miss me?!
+mn|Mongolia|Ulaanbaatar|Get on the horse, hero!|My horse is smarter than you!
+uz|Uzbekistan|Tashkent|Plov is ready, my friend!|We ate the plov without you!
+pl|Poland|Warsaw|Pierogi for the champion!|Indonesia is me upside down!
+id|Indonesia|Jakarta|Nasi goreng for you!|Poland is me upside down!
+nl|Netherlands|Amsterdam|Tulips for you!|You are not riding my bike!
+be|Belgium|Brussels|This waffle is yours!|No waffles. No chocolate.
+at|Austria|Vienna|Waltz with me! One, two, three!|I have NO kangaroos!
+fi|Finland|Helsinki|Welcome to the sauna!|... I will stay silent.
+no|Norway|Oslo|The vikings are proud!|The fjords are shocked!
+dk|Denmark|Copenhagen|You built it like Lego!|Now step on a Lego!
+ie|Ireland|Dublin|The pot of gold is yours!|Your luck just ran away!
+pt|Portugal|Lisbon|SIUUU!|You made Ronaldo cry!
+vn|Vietnam|Hanoi|A bowl of pho for you!|The soup went cold while you were thinking!
+th|Thailand|Bangkok|The elephant is happy!|The elephant is offended!
+ph|Philippines|Manila|Karaoke in your honour!|Karaoke without you!
+my|Malaysia|Kuala Lumpur|Have a durian!|Sniff this durian!
+sg|Singapore|Singapore|Clean and precise!|That answer is a 500 dollar fine!
+pk|Pakistan|Islamabad|Milk tea for you!|We drank all the tea!
+sa|Saudi Arabia|Riyadh|This camel is yours, habibi!|Yalla, think harder!
+za|South Africa|Pretoria|The lion is pleased!|The lion is on his way to you!
+nz|New Zealand|Wellington|Finally! Somebody knows me!|I am NOT Australia!
+cl|Chile|Santiago|The Andes are clapping!|I am the LONGEST one! Hello?!
+cu|Cuba|Havana|Let us dance salsa!|No salsa for you!
+jm|Jamaica|Kingston|Relax, you got it, mon!|Bolt is running to teach you!
+eg|Egypt|Cairo|The pharaoh nods!|The mummy will visit you tonight!
+ge|Georgia|Tbilisi|Khinkali for the genius!|No khinkali for you!
+cz|Czechia|Prague|Dumplings for you!|The little mole is shocked!
+co|Colombia|Bogotá|Coffee is on me!|Drink some coffee and wake up!
+pe|Peru|Lima|The llama loves you!|The llama just spat at you!
+hu|Hungary|Budapest|This goulash is yours!|Solve a Rubik cube as punishment!
+ro|Romania|Bucharest|Dracula is pleased!|Dracula will visit you tonight!
+bg|Bulgaria|Sofia|Roses for you!|I am nodding, but it means NO!
+ee|Estonia|Tallinn|Yooou... gooot... iiit...|Dooo... nooot... ruuush...
+lt|Lithuania|Vilnius|Basketball! Three points!|Air ball!
+is|Iceland|Reykjavik|My volcano salutes you!|Cold. Ice cold.
+bd|Bangladesh|Dhaka|The tiger is purring!|I am NOT Japan!
+np|Nepal|Kathmandu|You are on top of Everest!|My flag is not even a rectangle!
+lk|Sri Lanka|Sri Jayawardenepura Kotte|The best tea is yours!|The lion with a sword is angry!
+ma|Morocco|Rabat|Mint tea, my friend!|The camel left without you!
+ng|Nigeria|Abuja|Nollywood will make a movie about you!|You are not getting the role!
+ke|Kenya|Nairobi|Hakuna matata!|I run faster than you think!
+gh|Ghana|Accra|My black star is shining!|The star is right there! It is black!
+et|Ethiopia|Addis Ababa|I invented coffee, you know!|My calendar is 7 years behind, and so are you!
+sn|Senegal|Dakar|Teranga, my friend!|The lions are roaring at you!
+ae|United Arab Emirates|Abu Dhabi|I will build a tower for you!|No golden ice cream for you!
+qa|Qatar|Doha|The World Cup is yours!|You are not touching the World Cup!
+ve|Venezuela|Caracas|A beauty queen salutes you!|You did not recognise a beauty queen?!
+uy|Uruguay|Montevideo|The first world champion is happy!|I am NOT Argentina!
+lr|Liberia|Monrovia|The ships are honking!|ONE star! Count again!
+tn|Tunisia|Tunis|Dates for you!|I am NOT Turkey!
+cy|Cyprus|Nicosia|The island of love loves you!|There is a MAP on my flag!
+am|Armenia|Yerevan|An apricot for you, my dear!|Oh dear, how could you?
+az|Azerbaijan|Baku|Tea and pomegranates for you!|The tea went cold while you were thinking!
+rs|Serbia|Belgrade|Djokovic serves for you!|Straight into the net!
+hr|Croatia|Zagreb|You know my checkers!|I am covered in checkers!
+lv|Latvia|Riga|A flower crown for you!|No sprats for you!
+sk|Slovakia|Bratislava|Let us go to the Tatras!|I am NOT Slovenia!
+si|Slovenia|Ljubljana|The Ljubljana dragon is happy!|I am NOT Slovakia!
+by|Belarus|Minsk|Potato pancakes for you!|No potato pancakes for you!
+iq|Iraq|Baghdad|I wrote the first letters ever!|Read the clay tablet again!
+ir|Iran|Tehran|Your flying carpet is here!|The cat on the carpet is laughing!
+il|Israel|Jerusalem (status disputed)|This hummus is yours!|The hummus is over!
+jo|Jordan|Amman|Petra is open for you!|You got lost in Petra!
+ps|Palestine|Ramallah (temporary)|Olives for you!|Look more carefully!
+lb|Lebanon|Beirut|My cedar is dancing!|There is a TREE on my flag!
+sy|Syria|Damascus|Sweet baklava for you!|No baklava for you!
+kw|Kuwait|Kuwait City|My dinar is the strongest!|Pay the fine in dinars!
+bh|Bahrain|Manama|A pearl for you!|I am NOT Qatar!
+om|Oman|Muscat|Dates and incense for you!|The camel is shaking its head!
+ye|Yemen|Sana'a|Mocha coffee comes from here!|Your mocha went cold!
+af|Afghanistan|Kabul|Your kite is in the sky!|Your kite flew away!
+tm|Turkmenistan|Ashgabat|A golden horse is waiting for you!|The golden horse ran away!
+tj|Tajikistan|Dushanbe|The Pamir mountains are yours!|You are stuck in the mountains!
+kp|North Korea|Pyongyang|Excellent work!|I am NOT South Korea!
+la|Laos|Vientiane|A million elephants are happy!|The elephants are shocked!
+kh|Cambodia|Phnom Penh|Angkor Wat on the flag, correct!|There is a TEMPLE on my flag!
+mm|Myanmar|Naypyidaw|The golden pagoda is shining!|The pagoda lost its shine!
+bn|Brunei|Bandar Seri Begawan|The sultan is pleased!|The sultan is frowning!
+tl|Timor-Leste|Dili|The crocodile smiled!|The crocodile snapped its teeth!
+bt|Bhutan|Thimphu|The dragon is happy!|There is a DRAGON on my flag!
+mv|Maldives|Malé|The ocean is at your feet!|You are under water!
+al|Albania|Tirana|Both eagle heads are nodding!|Both heads say no!
+ad|Andorra|Andorra la Vella|Ski down with me!|You fell off the slope!
+ba|Bosnia and Herzegovina|Sarajevo|Cevapi for you!|Did you count the stars?
+li|Liechtenstein|Vaduz|Somebody noticed me!|Yes, I am small!
+lu|Luxembourg|Luxembourg|The Grand Duke shakes your hand!|I am NOT the Netherlands!
+mt|Malta|Valletta|The knight salutes you!|The knight lowered his sword!
+md|Moldova|Chișinău|The wine cellar is open!|I am NOT Romania!
+mc|Monaco|Monaco|Your limousine is here!|I am NOT Indonesia!
+me|Montenegro|Podgorica|Now rest, you earned it!|I am too lazy to explain!
+mk|North Macedonia|Skopje|The sun shines for you!|The sun has set!
+sm|San Marino|San Marino|The oldest republic is happy!|I am INSIDE Italy!
+va|Vatican City|Vatican City|The keys are yours!|You are not getting the keys!
+ec|Ecuador|Quito|Panama hats are actually mine!|Even my tortoise is faster!
+bo|Bolivia|Sucre|Lake Titicaca waves at you!|Not enough oxygen up here?
+py|Paraguay|Asunción|Yerba mate for you!|The mate went cold!
+gy|Guyana|Georgetown|The waterfall is clapping!|The waterfall washed you away!
+sr|Suriname|Paramaribo|The jungle is singing!|You got lost in the jungle!
+pa|Panama|Panama City|Free pass through my canal!|The canal is closed!
+cr|Costa Rica|San José|The sloth is clapping... slowly...|Even the sloth is faster!
+gt|Guatemala|Guatemala City|The quetzal sings for you!|The quetzal flew away!
+hn|Honduras|Tegucigalpa|A banana for you!|You slipped on a banana!
+ni|Nicaragua|Managua|The volcanoes salute you!|The volcano is grumbling!
+sv|El Salvador|San Salvador|Catch the wave!|Wiped out!
+bz|Belize|Belmopan|Dive into the Great Blue Hole!|You fell into the Blue Hole!
+do|Dominican Republic|Santo Domingo|Let us dance bachata!|You stepped on my foot!
+ht|Haiti|Port-au-Prince|The drums play for you!|The drums went silent!
+tt|Trinidad and Tobago|Port of Spain|Carnival!|Carnival without you!
+bs|Bahamas|Nassau|A swimming pig comes to say hi!|The pig swam away from you!
+bb|Barbados|Bridgetown|Rihanna sings along!|Rihanna will not sing for you!
+ag|Antigua and Barbuda|Saint John's|365 beaches are waiting!|Sand in your sandals!
+dm|Dominica|Roseau|The parrot repeats: genius!|I am NOT the Dominican Republic!
+gd|Grenada|St. George's|A pinch of nutmeg for you!|Achoo! Too much spice!
+kn|Saint Kitts and Nevis|Basseterre|The pirates respect you!|Walk the plank!
+lc|Saint Lucia|Castries|My two mountains are nodding!|The mountains are shaking their heads!
+vc|Saint Vincent and the Grenadines|Kingstown|Raise the sails!|Your sail is ripped!
+dz|Algeria|Algiers|The whole Sahara is clapping!|Sand in your eyes?
+ly|Libya|Tripoli|You found the oasis!|That was a mirage!
+sd|Sudan|Khartoum|I have more pyramids than Egypt!|My pyramids are shocked!
+ss|South Sudan|Juba|I am the newest country here!|I am brand new, remember me!
+mr|Mauritania|Nouakchott|My super long train is honking!|You missed the train!
+ml|Mali|Bamako|The gold of Timbuktu is yours!|You got lost in Timbuktu!
+ne|Niger|Niamey|The giraffe bows to you!|I am NOT Nigeria!
+td|Chad|N'Djamena|You did not mix me up with Romania!|I am NOT Romania!
+bf|Burkina Faso|Ouagadougou|The land of honest people is happy!|Honestly? Wrong!
+ci|Ivory Coast|Yamoussoukro|Chocolate starts with me!|I am NOT Ireland!
+gn|Guinea|Conakry|The djembe drum is booming!|The drum just broke!
+gw|Guinea-Bissau|Bissau|Cashews for you!|That nut was too hard for you!
+gq|Equatorial Guinea|Ciudad de la Paz|You noticed the tree on my flag!|I am the THIRD Guinea, remember!
+gm|Gambia|Banjul|The river smiles at you!|The river carried you away!
+sl|Sierra Leone|Freetown|A diamond for you!|That was just a piece of glass!
+tg|Togo|Lomé|To go or not to go? Togo!|No go! It was Togo!
+bj|Benin|Porto-Novo|The leopard is purring!|The leopard snorted!
+cm|Cameroon|Yaoundé|The Indomitable Lions roar for you!|The lions are not amused!
+ga|Gabon|Libreville|A gorilla hug for you!|The gorilla is beating its chest!
+cg|Congo|Brazzaville|My stylish dandies are clapping!|There are TWO of us, look closer!
+cd|DR Congo|Kinshasa|The okapi nods!|There are TWO of us, look closer!
+cf|Central African Republic|Bangui|Right in the centre of Africa!|You missed the centre!
+ao|Angola|Luanda|The giant antelope is jumping!|The antelope ran away!
+zm|Zambia|Lusaka|Victoria Falls is roaring!|The eagle flew away!
+zw|Zimbabwe|Harare|The stone bird came alive!|Here is a trillion dollars... of mine!
+na|Namibia|Windhoek|The dunes are singing!|You are stuck in the sand!
+bw|Botswana|Gaborone|The elephants are trumpeting!|An elephant stepped on your answer!
+mz|Mozambique|Maputo|Grilled prawns for you!|The prawns got burnt!
+mw|Malawi|Lilongwe|The warm heart of Africa is yours!|You broke my warm heart!
+mg|Madagascar|Antananarivo|The lemur is dancing! Move it!|The lemur stuck out its tongue!
+tz|Tanzania|Dodoma|Kilimanjaro is waving!|You did not reach the top!
+ug|Uganda|Kampala|The crane is dancing!|The crane turned away!
+rw|Rwanda|Kigali|A thousand hills, but only one you!|A thousand hills say no!
+bi|Burundi|Gitega|The royal drums are booming!|The royal drums are silent!
+so|Somalia|Mogadishu|Camel milk for you!|You dropped my star!
+dj|Djibouti|Djibouti|The whale shark is waving!|It is hot here, and you are cold!
+er|Eritrea|Asmara|You win the bike race!|You got a flat tyre!
+ls|Lesotho|Maseru|My hat is on my flag!|There is a HAT on my flag!
+sz|Eswatini|Mbabane|I used to be called Swaziland!|People still use my old name!
+cv|Cape Verde|Praia|A song by Cesaria for you!|The wind blew your answer away!
+st|São Tomé and Príncipe|São Tomé|Cocoa for you!|The cocoa boiled over!
+km|Comoros|Moroni|Ylang-ylang smells like victory!|Smells like a mistake!
+mu|Mauritius|Port Louis|The dodo came back to life!|The dodo died because of you!
+sc|Seychelles|Victoria|The giant tortoise says well done!|The tortoise overtook you!
+fj|Fiji|Suva|Rugby! What a try!|You dropped the ball!
+pg|Papua New Guinea|Port Moresby|The bird of paradise is dancing!|I can say NO in 800 languages!
+sb|Solomon Islands|Honiara|Wise as King Solomon!|Solomon would have guessed it!
+vu|Vanuatu|Port Vila|What a land dive!|You jumped the wrong way!
+ws|Samoa|Apia|You saw tomorrow first!|You are a whole day late!
+to|Tonga|Nuku'alofa|The King of Tonga is pleased!|The whale waved goodbye!
+tv|Tuvalu|Funafuti|Dot TV is mine!|Channel not found!
+ki|Kiribati|South Tarawa|I meet the New Year first!|You are late for the New Year!
+nr|Nauru|Yaren|You can walk around me in a day!|I am tiny, but that hurt!
+mh|Marshall Islands|Majuro|You sailed here by the stars!|You are off course!
+fm|Micronesia|Palikir|A giant stone coin for you!|You cannot even roll my coin away!
+pw|Palau|Ngerulmud|Swim with my jellyfish!|A jellyfish stung you!`.split('\n').forEach(function(x){x=x.split('|');V[x[0]]=x});K.forEach(function(k){RU[k]=N[k]});function t(a,b){return LG=='en'?b:a}function J(k,i){return t(D[k][3+i],V[k][3+i])}function cp(k){return t(Z[k][2],V[k][2])}function lang(l,save){LG=l;K.forEach(function(k){N[k]=t(RU[k],V[k][1])});document.documentElement.lang=l;document.title=t('Угадай страну','Guess the Country')+' — Kalpak Ball';document.getElementById('ft').textContent=t('Мультики про эти шарики:','Cartoons with these balls:');document.getElementById('v').setAttribute('aria-label',t('Звук','Sound'));if(save)try{localStorage.setItem('lang',l)}catch(e){}}(function(){var l=(location.search.match(/lang=(ru|en)/)||[])[1];try{l=l||localStorage.getItem('lang')}catch(e){}lang(l||(/^(ru|ky|kk|uz|tg|tk|be|uk)/.test(navigator.language||'')?'ru':'en'))})();
+var W=['it mx','in ir ne tj','ro td ad md','id mc','nl lu','ie ci','eg iq sy ye','sn ml gn cm','ru sk si rs','sv ni hn','co ec ve','jo ps sd kw ae','at lv','bh qa','so fm','ht li','no is fo'];var AR=['Кто я?','Угадай меня!','Как меня зовут?'],AE=['Who am I?','Guess me!','What is my name?'];
 var $=function(i){return document.getElementById(i)},R=function(a){return a[Math.floor(Math.random()*a.length)]},M=function(a){a=a.slice();for(var i=a.length;i>1;){var j=Math.floor(Math.random()*i--),t=a[i];a[i]=a[j];a[j]=t}return a},F={},I='#1a1822',best=[0,0].map(function(q,i){try{return +localStorage.getItem('best'+i)||0}catch(e){return 0}}),mode=0,n,h,used;
 var P=function(d,c,x){return '<path d="'+d+'" fill="'+(c||'none')+'" '+(x||'')+'/>'},O=function(x,y,a,b,c){return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+a+'" ry="'+b+'" fill="'+c+'"/>'},X=function(a,f){return a.map(f).join('')};
 var H={
@@ -434,29 +629,29 @@ must:function(){return P('M0 106C20 96 42 112 60 94 56 132 20 134 0 118-20 134-5
 cape:function(){return P('M-20 116l8 0-4 16ZM12 116l8 0-4 16Z','#fff','stroke-width="3"')+P('M-60 10Q-30-30 0-2 30-30 60 10 30-54 0-56-30-54-60 10Z','#1a1822')},
 shades:function(){return P('M6 44L72 40C74 84 50 96 34 92 12 88 6 64 6 44ZM-6 44L-72 40C-74 84-50 96-34 92-12 88-6 64-6 44Z','#1a1822')+P('M-94 48H94M26 72L46 50M-50 72L-30 50',0)+P('M26 72L46 50M-50 72L-30 50',0,'stroke="#8fa3c4"')}};
 function hat(k){var a=D[k][2].split(',');return '<g class="h"><g transform="translate(0-80)" stroke="'+I+'" stroke-width="5" stroke-linejoin="round">'+H[a[0]](a[1]&&'#'+a[1],a[2]&&'#'+a[2])+'</g></g>'}
-var Y=window.speechSynthesis;function say(k,ok){if(!on||!Y)return;try{Y.cancel();var d=D[k],l=d[5],v=Y.getVoices(),has=v.some(function(q){return q.lang.slice(0,2)==l.slice(0,2)}),ru=!has&&d[8],u=new SpeechSynthesisUtterance(d[ok?(ru?8:6):(ru?9:7)]);u.lang=ru?'ru-RU':l;u.pitch=1.15;u.rate=1;u.volume=1;setTimeout(function(){if(on)Y.speak(u)},ok?260:480)}catch(e){}}
+var VO,VB={},VS;function voices(){return VO=VO||fetch('voices.json').then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){VO=0;return null})}function hush(){if(VS)try{VS.stop()}catch(e){}VS=0}function say(k,ok){if(!on||!C)return;var q=k;hush();voices().then(function(v){if(!v||!v.m[k])return;var id=v.m[k][ok?0:1];if(id&&id.pop)id=R(id);if(!id)return;function play(b){if(!on||cur!=q)return;hush();VS=C.createBufferSource();VS.buffer=b;VS.connect(C.destination);VS.start(C.currentTime+.25)}if(VB[id])return play(VB[id]);var s=atob(v.a[id]),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);C.decodeAudioData(u.buffer,function(b){VB[id]=b;play(b)},function(){})}).catch(function(){})}
 var C,on=1;function S(a,d,w,v){if(on)try{if(!C){if(navigator.audioSession)navigator.audioSession.type='playback';C=new(window.AudioContext||window.webkitAudioContext)()}C.resume();a.forEach(function(f,i){var o=C.createOscillator(),g=C.createGain(),t=C.currentTime+.02+i*d;o.type=w||'triangle';o.frequency.value=f;g.gain.setValueAtTime(v||.25,t);g.gain.exponentialRampToValueAtTime(.001,t+d*2);o.connect(g);g.connect(C.destination);o.start(t);o.stop(t+d*2)})}catch(e){}}
-$('v').onclick=function(){on=!on;if(!on&&Y)Y.cancel();this.textContent=on?'🔊':'🔇';S([660],.1)};
+$('v').onclick=function(){on=!on;if(!on)hush();this.textContent=on?'🔊':'🔇';S([660],.1)};
 var AF;function all(){return AF=AF||fetch('flags.json').then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(e){AF=0;throw e})}
 function load(k){return F[k]=F[k]||all().then(function(q){return q[k]}).catch(function(e){F[k]=0;throw e})}
 function ball(f,m,k){var e=[-37,37].map(function(x){return m=='j'?'<path d="M'+(x-23)+'-6q23-60 46 0" fill="none" stroke="'+I+'" stroke-width="16" stroke-linecap="round"/><path d="M'+(x-23)+'-6q23-60 46 0" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>':'<ellipse cx="'+x+'" cy="-16" rx="22" ry="28" fill="#fff" stroke="'+I+'" stroke-width="5"/>'+(m=='a'?'<path d="M'+(x<0?'-64-50L-8-22V-50Z':'64-50L8-22V-50Z')+'" fill="'+I+'"/>':'')}).join('');
 $('b').innerHTML='<svg viewBox="-130 -182 260 298"><defs><clipPath id="ck"><circle r="100"/></clipPath></defs><ellipse cy="102" rx="90" ry="10" opacity=".25"/><g class="'+m+'"><g clip-path="url(#ck)">'+f.replace('<svg','<svg x="-101" y="-101" width="202" height="202"')+'</g><circle r="100" fill="none" stroke="'+I+'" stroke-width="7"/>'+e+(m?hat(k):'')+'</g></svg>'}
-function hud(){$('l').textContent='Жизни: '+'❤️'.repeat(h)+'🤍'.repeat(3-h);$('p').textContent='Очки: '+n}
+function hud(){$('l').textContent=t('Жизни: ','Lives: ')+'❤️'.repeat(h)+'🤍'.repeat(3-h);$('p').textContent=t('Очки: ','Score: ')+n}
 function btn(t,f,c,q){var b=document.createElement('button');b.textContent=t;b.className=c||'';b.onclick=f;$(q||'o').appendChild(b);return b}
 var EZ='sg mc dj lu sm va gt pa kw tn dz ad il ps gw st br mx sv';function left(){return K.filter(function(k){return used.indexOf(k)<0&&!(mode&&EZ.indexOf(k)>=0)})}
 function pool(){var z=used.length<8?23:used.length<22?50:used.length<45?76:K.length;var b=left(),a=b.filter(function(k){return K.indexOf(k)<z});return a.length?a:b}
-function next(){if(!h||!left().length)return end();show(R(pool()))}
+var cur;function next(){cur=0;hush();if(!h||!left().length)return end();show(R(pool()))}
 var GR='<svg viewBox="0 0 512 512"><path fill="#b9bfcc" d="M0 0h512v512H0z"/><text x="256" y="440" text-anchor="middle" font-size="190" font-weight="900" font-family="system-ui,sans-serif" fill="#5b6275">?</text></svg>';
 function view(a){['s','b','o'].forEach(function(q){$(q).style.display=a?'none':''});$('i').hidden=!a;window.scrollTo(0,0)}
 var MAP;function world(){return MAP=MAP||fetch('map.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(t){var s=t.transform.scale,o=t.transform.translate,a=t.arcs.map(function(q){var x=0,y=0;return q.map(function(p){x+=p[0];y+=p[1];return[x*s[0]+o[0],-(y*s[1]+o[1])]})});return t.objects.countries.geometries.map(function(g){var d='';(g.type=='Polygon'?[g.arcs]:g.arcs).forEach(function(P){P.forEach(function(ring){var prev=null;ring.forEach(function(i){var l=i<0?a[~i].slice().reverse():a[i];l.forEach(function(p,j){if(prev&&!j)return;var cut=!prev||Math.abs(p[0]-prev[0])>180;d+=(cut?'M':'L')+p[0].toFixed(1)+' '+p[1].toFixed(1);prev=p})})})});return{id:+g.id,d:d}})}).catch(function(e){MAP=0;throw e})}
-function num(x){return String(x).replace(/\B(?=(\d{3})+$)/g,'\u00a0')}
-function about(k){var z=Z[k],p=+z[3],a=+z[4],nb=(z[8].match(/../g)||[]).map(function(q){return N[q]}),la=+z[5],lo=+z[6],zoom=0;view(1);$('n').innerHTML='';btn('Дальше',next,'w','n');
-$('i').innerHTML='<h3>'+N[k]+'</h3><div id="m"></div>'+[['Столица',z[2]],['Где находится',E[z[7]]],['Население',p>=1?z[3].replace('.',',')+' млн человек':p>=.001?num(Math.round(p*1000))+' тыс. человек':'меньше тысячи человек'],['Площадь',(a<10?String(a).replace('.',','):num(a))+' км²'],['Соседи',nb.length?nb.join(', '):'Соседей по суше нет']].map(function(q){return '<p><b>'+q[0]+'</b>'+q[1]+'</p>'}).join('')+'<small>Нажми на карту, чтобы приблизить. Население: Всемирный банк, 2025.</small>';
-world().then(function(w){if(!$('m'))return;function draw(){var W1=zoom?70:360,H1=zoom?46:142,x=zoom?Math.max(-180,Math.min(180-W1,lo-W1/2)):-180,y=zoom?-la-H1/2:-84,q=W1/360;$('m').innerHTML='<svg viewBox="'+[x,y,W1,H1].join(' ')+'"><rect x="-180" y="-110" width="360" height="220" fill="#8fd0f5"/>'+w.map(function(g){var me=g.id==+z[1];return '<path d="'+g.d+'" fill="'+(me?'#e0203a':'#f3e6c0')+'" stroke="#8a7a50" stroke-width="'+.5*q+'"/>'}).join('')+'<circle cx="'+lo+'" cy="'+-la+'" r="'+11*q+'" fill="none" stroke="#e0203a" stroke-width="'+3*q+'"/><circle cx="'+lo+'" cy="'+-la+'" r="'+2.5*q+'" fill="#e0203a" stroke="#fff" stroke-width="'+q+'"/></svg>'}draw();$('m').onclick=function(){zoom=!zoom;draw()}}).catch(function(){if($('m'))$('m').textContent='Карта не загрузилась.'})}
-function show(k){load(k).then(function(f){used.push(k);load(R(pool().concat(k))).catch(function(){});hud();view(0);if(mode){$('s').innerHTML='<div><small>Моя столица</small>'+Z[k][2]+'</div>';ball(GR,'',k)}else{$('s').textContent=R(A);ball(f,'',k)}$('o').innerHTML=$('n').innerHTML='';var z=used.length<9?23:used.length<23?50:used.length<46?76:K.length,o=M(K.slice(0,z).filter(function(x){return x!=k&&!W.some(function(w){return w.indexOf(x)>=0&&w.indexOf(k)>=0})})).slice(0,3).concat(k),done=0,bs=M(o).map(function(x){var b=btn(N[x],function(){if(done)return;done=1;var ok=x==k;if(ok){n++;S([523,659,784],.08)}else{h--;S([190,260,190,260,150],.09,'square',.09)}hud();$('s').innerHTML='<div>'+D[k][ok?6:7]+'<small>'+D[k][ok?3:4]+'</small></div>';say(k,ok);ball(f,ok?'j':'a',k);bs.forEach(function(q){if(q.k==k)q.className='ok'});if(!ok)b.className='no';btn('О стране',function(){about(k)},'','n');btn('Дальше',next,'','n')});b.k=x;return b})}).catch(function(){$('s').textContent='Флаг не загрузился. Проверь интернет.';$('o').innerHTML='';$('n').innerHTML='';btn('Ещё раз',function(){show(k)},'w')})}
-function menu(){btn('Флаги',function(){mode=0;go()});btn('Столицы',function(){mode=1;go()})}
-function go(){if(Y&&on)try{var u=new SpeechSynthesisUtterance(' ');u.volume=0;Y.speak(u)}catch(e){}S([330,494,659],.07);n=0;h=3;used=[];show(R(['jp','ca','br','fr','it','kg']))}
-function end(){view(0);$('n').innerHTML='';var r=n>best[mode];S(r?[523,659,784,1047,784,1047]:[523,440,349,262],.13);best[mode]=Math.max(best[mode],n);try{localStorage.setItem('best'+mode,best[mode])}catch(e){}$('s').textContent=(n<6?'Атлас по тебе скучает!':n<16?'Неплохо, путешественник!':n<60?'Ты знаешь мир!':'Легенда флагов!')+' Очки: '+n;$('p').textContent=(r?'Новый рекорд: ':'Рекорд: ')+best[mode];$('o').innerHTML='';menu();btn('Позвать друга',function(){var t=(mode?'Столицы':'Флаги')+': мой счёт '+n+' из '+(mode?176:195)+'. А ты?',u=location.href.split(/[?#]/)[0],b=this;if(navigator.share)navigator.share({text:t,url:u}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(t+' '+u).then(function(){b.textContent='Ссылка скопирована'}).catch(function(){b.textContent=u});else b.textContent=u},'w')}
-n=0;h=3;hud();$('s').textContent='Угадай, кто я!';load('kg').then(function(f){ball(f,' ','kg')}).catch(function(){});menu()})()</script>
-</main><footer>Мультики про эти шарики:<br><a href="https://www.instagram.com/kalpakball/">Instagram</a> <a href="https://www.youtube.com/@KalpakBall">YouTube</a></footer>
+function num(x){return String(x).replace(/\B(?=(\d{3})+$)/g,t('\u00a0',','))}
+function about(k){var z=Z[k],p=+z[3],a=+z[4],nb=(z[8].match(/../g)||[]).map(function(q){return N[q]}),la=+z[5],lo=+z[6],zoom=0;view(1);$('n').innerHTML='';btn(t('Дальше','Next'),next,'w','n');
+$('i').innerHTML='<h3>'+N[k]+'</h3><div id="m"></div>'+[[t('Столица','Capital'),cp(k)],[t('Где находится','Where'),t(E,XE)[z[7]]],[t('Население','Population'),p>=1?t(z[3].replace('.',',')+' млн человек',z[3]+' million'):p>=.001?t(num(Math.round(p*1000))+' тыс. человек',num(Math.round(p*1e6))):t('меньше тысячи человек','under 1,000')],[t('Площадь','Area'),(a<10?t(String(a).replace('.',','),String(a)):num(a))+t(' км²',' km²')],[t('Соседи','Neighbours'),nb.length?nb.join(', '):t('Соседей по суше нет','No land borders')]].map(function(q){return '<p><b>'+q[0]+'</b>'+q[1]+'</p>'}).join('')+'<small>'+t('Нажми на карту, чтобы приблизить. Население: Всемирный банк, 2025.','Tap the map to zoom in. Population: World Bank, 2025.')+'</small>';
+world().then(function(w){if(!$('m'))return;function draw(){var W1=zoom?70:360,H1=zoom?46:142,x=zoom?Math.max(-180,Math.min(180-W1,lo-W1/2)):-180,y=zoom?-la-H1/2:-84,q=W1/360;$('m').innerHTML='<svg viewBox="'+[x,y,W1,H1].join(' ')+'"><rect x="-180" y="-110" width="360" height="220" fill="#8fd0f5"/>'+w.map(function(g){var me=g.id==+z[1];return '<path d="'+g.d+'" fill="'+(me?'#e0203a':'#f3e6c0')+'" stroke="#8a7a50" stroke-width="'+.5*q+'"/>'}).join('')+'<circle cx="'+lo+'" cy="'+-la+'" r="'+11*q+'" fill="none" stroke="#e0203a" stroke-width="'+3*q+'"/><circle cx="'+lo+'" cy="'+-la+'" r="'+2.5*q+'" fill="#e0203a" stroke="#fff" stroke-width="'+q+'"/></svg>'}draw();$('m').onclick=function(){zoom=!zoom;draw()}}).catch(function(){if($('m'))$('m').textContent=t('Карта не загрузилась.','The map did not load.')})}
+function show(k){load(k).then(function(f){used.push(k);load(R(pool().concat(k))).catch(function(){});hud();view(0);if(mode){$('s').innerHTML='<div><small>'+t('Моя столица','My capital is')+'</small>'+cp(k)+'</div>';ball(GR,'',k)}else{$('s').textContent=R(t(AR,AE));ball(f,'',k)}$('o').innerHTML=$('n').innerHTML='';var z=used.length<9?23:used.length<23?50:used.length<46?76:K.length,o=M(K.slice(0,z).filter(function(x){return x!=k&&!W.some(function(w){return w.indexOf(x)>=0&&w.indexOf(k)>=0})})).slice(0,3).concat(k),done=0,bs=M(o).map(function(x){var b=btn(N[x],function(){if(done)return;done=1;var ok=x==k;if(ok){n++;S([523,659,784],.08)}else{h--;S([190,260,190,260,150],.09,'square',.09)}hud();$('s').innerHTML='<div>'+D[k][ok?6:7]+'<small>'+J(k,ok?0:1)+'</small></div>';cur=k;say(k,ok);ball(f,ok?'j':'a',k);bs.forEach(function(q){if(q.k==k)q.className='ok'});if(!ok)b.className='no';btn(t('О стране','About'),function(){about(k)},'','n');btn(t('Дальше','Next'),next,'','n')});b.k=x;return b})}).catch(function(){$('s').textContent=t('Флаг не загрузился. Проверь интернет.','The flag did not load. Check your internet.');$('o').innerHTML='';$('n').innerHTML='';btn(t('Ещё раз','Try again'),function(){show(k)},'w')})}
+function menu(){btn(t('Флаги','Flags'),function(){mode=0;go()});btn(t('Столицы','Capitals'),function(){mode=1;go()})}function hello(){$('o').innerHTML='';hud();$('s').textContent=t('Угадай, кто я!','Guess who I am!');menu();btn(t('English','Русский'),function(){lang(t('en','ru'),1);hello()},'w')}
+function go(){voices();S([330,494,659],.07);n=0;h=3;used=[];show(R(mode?['jp','ca','fr','it','kg']:['jp','ca','br','fr','it','kg']))}
+function end(){view(0);$('n').innerHTML='';var r=n>best[mode];S(r?[523,659,784,1047,784,1047]:[523,440,349,262],.13);best[mode]=Math.max(best[mode],n);try{localStorage.setItem('best'+mode,best[mode])}catch(e){}$('s').textContent=(n<6?t('Атлас по тебе скучает!','Your atlas misses you!'):n<16?t('Неплохо, путешественник!','Not bad, traveller!'):n<60?t('Ты знаешь мир!','You know the world!'):t('Легенда флагов!','Flag legend!'))+t(' Очки: ',' Score: ')+n;$('p').textContent=(r?t('Новый рекорд: ','New record: '):t('Рекорд: ','Record: '))+best[mode];$('o').innerHTML='';menu();btn(t('Позвать друга','Challenge a friend'),function(){var m=t((mode?'Столицы':'Флаги')+': мой счёт '+n+' из '+(mode?176:195)+'. А ты?','I scored '+n+' of '+(mode?176:195)+' in '+(mode?'Capitals':'Flags')+'. Can you beat me?'),u=location.href.split(/[?#]/)[0],b=this;if(navigator.share)navigator.share({text:m,url:u}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(m+' '+u).then(function(){b.textContent=t('Ссылка скопирована','Link copied')}).catch(function(){b.textContent=u});else b.textContent=u},'w')}
+n=0;h=3;hello();load('kg').then(function(f){ball(f,' ','kg')}).catch(function(){})})()</script>
+
 </body></html>
