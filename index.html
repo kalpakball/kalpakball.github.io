@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Угадай страну — Kalpak Ball</title>
+<meta name="description" content="195 стран-шариков: угадай флаг или столицу. Угадал — похвалят на своём языке, ошибся — поругают!">
+<meta property="og:title" content="Угадай страну — Kalpak Ball"><meta property="og:description" content="195 стран-шариков. Угадал — похвалят, ошибся — поругают!"><meta property="og:type" content="website"><!--OG-->
+<meta name="theme-color" content="#1b9fc4"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Угадай страну">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="manifest.json">
+<style>:root{--text-primary:#1a1822;--text-secondary:#4d5263;--surface-1:#fff;--border:#1a1822;--text-success:#13703a;--text-danger:#c01f2f}
+html{-webkit-text-size-adjust:100%;background:#d5f0fa}body{margin:0;min-height:100vh;box-sizing:border-box;padding:calc(12px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom));background:#d5f0fa;-webkit-tap-highlight-color:transparent}
+#g button{cursor:pointer}#g button.ok{background:#dff6e4}#g button.no{background:#fde3e4}footer{max-width:420px;margin:22px auto 0;text-align:center;font:500 14px/1.5 system-ui,-apple-system,sans-serif;color:#4d5263}footer a{color:#1a1822;display:inline-block;padding:8px 6px}</style></head><body>
+<main><style>#g{max-width:420px;margin:auto;color:var(--text-primary);text-align:center;font:700 17px/1.25 system-ui,sans-serif;-webkit-user-select:none;user-select:none}#g .r{display:flex;justify-content:space-between;font-size:17px}#g .r{align-items:center}#g #v{min-height:44px;min-width:48px}#s{min-height:54px;margin-top:8px;display:flex;align-items:center;justify-content:center;font-size:21px}#s small{display:block;font-size:15px;font-weight:500;color:var(--text-secondary)}#b svg{overflow:visible}#b>svg{display:block;width:min(66vw,250px);margin:auto}#o{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}#g button{min-height:56px;padding:6px;border:2px solid var(--border);border-radius:14px;background:var(--surface-1);color:var(--text-primary);font:inherit;touch-action:manipulation}#g .ok{border-color:var(--text-success);color:var(--text-success)}#g .no{border-color:var(--text-danger);color:var(--text-danger)}#g .w{grid-column:1/3}#n{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;min-height:56px}#i{text-align:left;font-weight:500;font-size:16px}#i h3{margin:10px 0;font-size:24px;text-align:center}#i svg{display:block;width:100%;border-radius:12px}#i p{margin:0;padding:9px 2px;border-bottom:1px solid var(--border)}#i b{display:block;font-size:14px;font-weight:500;color:var(--text-secondary)}#i small{display:block;margin-top:8px;color:var(--text-secondary);font-size:13px}@media(prefers-reduced-motion:no-preference){.j{animation:j .36s infinite}.a{animation:a .12s infinite}.h{animation:h .35s cubic-bezier(.3,1.6,.6,1)}@keyframes h{0%{transform:translateY(-120px)}}@keyframes j{50%{transform:translateY(-14px)}}@keyframes a{25%{transform:translate(-4px,1px)}75%{transform:translate(4px,-1px)}}}</style>
+<div id="g"><div class="r"><span id="l"></span><button id="v" aria-label="Звук">🔊</button><span id="p"></span></div><div id="s" aria-live="polite"></div><div id="b"></div><div id="o"></div><div id="i" hidden></div><div id="n"></div></div>
+<script>(function(){
+var N={},K=[],D={},L={es:['es-ES','¡Muy bien!','¡Ay, no!'],fr:['fr-FR','Très bien !','Mais non !'],ar:['ar-SA','أحسنت!','لا لا لا!'],en:['en-US','Well done!','Oh no! Wrong!'],pt:['pt-PT','Muito bem!','Não, não!']};`jp|Япония|band,ffffff,e0203a|Сугой! Аригато!|Нани?! Тут один круг!|ja-JP|すごい！|なに？！ちがう！
+fr|Франция|beret,2b2836|О-ля-ля! Мерси!|Круассан не получишь!|fr-FR|Oh là là ! Merci !|Non, non, non !
+de|Германия|brim,3f7a3a,26222e|Я! Я! Зер гут!|Найн! Найн! Найн!|de-DE|Ja! Ja! Sehr gut!|Nein! Nein! Nein!
+it|Италия|must|Белиссимо! Держи пиццу!|Мамма мия! Без пиццы!|it-IT|Bellissimo! Bravo!|Mamma mia!
+ca|Канада|knit,e0203a,ffffff|Сорри, но ты гений!|Извини, но... обидно.|en-CA|Sorry, but you are a genius!|Sorry, but that hurt.
+us|США|shades|О да, бейби!|У меня целых 50 звёзд!|en-US|Good job, baby!|Are you kidding me?!
+gb|Британия|top,2b2836,e0203a|Чашечку чая, сэр?|Чаю не получишь!|en-GB|Very good, sir!|Oh dear! No tea for you!
+br|Бразилия|foot|Гооооол!|Ты вообще футбол смотришь?!|pt-BR|Gooool!|Não, não, não!
+cn|Китай|ears,1a1822|Хао! Панда довольна!|Мою стену все знают! А ты...|zh-CN|很好！|不对！
+in|Индия|turb,f59a23|Намасте! Танцуем!|Карри не получишь!|hi-IN|नमस्ते! बहुत अच्छा!|नहीं, नहीं!
+kr|Южная Корея|top,2b2836,2b2836|Тэбак! Оппа!|Айгу! Иди дорамы смотри!|ko-KR|대박! 잘했어!|아이고! 틀렸어!
+ch|Швейцария|brim,b5452c,ffffff|Точно, как мои часы!|Да, мой флаг квадратный!|de-DE|Genau!|Nein!
+tr|Турция|fez,c8102e|Машалла! Держи кебаб!|Кебаб отменяется!|tr-TR|Aferin!|Yok artık!
+se|Швеция|horn|Тефтельки за мой счёт!|Собирай шкаф без инструкции!|sv-SE|Ja! Mycket bra!|Nej, nej, nej!
+ua|Украина|flow,3f8f3a,e0203a|Борщ уже на столе!|Без борща остался!|uk-UA|Молодець!|Ой, лишенько!
+gr|Греция|flow,8a9a3a,8a9a3a|Опа! Бьём тарелки!|Я Олимпиаду придумала!|el-GR|Όπα! Μπράβο!|Όχι!
+es|Испания|bull|Оле! Оле!|Сиеста отменяется!|es-ES|¡Olé! ¡Olé!|¡Ay, no!
+mx|Мексика|somb,f0c860,e0203a|Ай-яй-яй! Тако тебе!|На мне же орёл!|es-MX|¡Ay ay ay! ¡Órale!|¡Ay, caramba!
+ar|Аргентина|brim,2b2836,74acdf|Месси одобряет!|Месси расстроен!|es-AR|¡Vamos! ¡Gol!|¡No, che!
+au|Австралия|brim,9a5f2e,6b3d1a|Кенгуру хлопают!|Иди обними паука!|en-AU|Good on ya, mate!|Crikey!
+ru|Россия|fur,8a6a4a|Медведь жмёт лапу!|Даже мой медведь смеётся!|ru-RU|Молодец!|Эй! Учи географию!
+kg|Кыргызстан|kalp|Калпак перед тобой снимаю!|Мой калпак обиделся!|ky-KG|Азамат!|Уят!|Азамат!|Уят!
+kz|Казахстан|tub,1f7a8c,ffd34d|Бешбармак готов!|Я ОГРОМНЫЙ! Как не узнать?!|kk-KZ|Жарайсың!|Ұят!|Жарайсын!|Уят!
+mn|Монголия|mong|Садись на коня, батыр!|Моя лошадь умнее тебя!|mn-MN|Сайн байна!|Үгүй ээ, буруу!|Сайн байна!|Угуй э, буру!
+uz|Узбекистан|tub,1a1822,ffffff|Плов готов, дорогой!|Плов без тебя съели!|uz-UZ|Barakalla!|Uyat!|Баракалла!|Уят!
+pl|Польша|flow,ffffff,e0203a|Пьероги для чемпиона!|Индонезия это я вверх ногами!|pl-PL|Brawo!|O nie!
+id|Индонезия|tub,2b2836,d9a441|Мантап! Держи наси-горенг!|Польша это я вверх ногами!|id-ID|Mantap!|Aduh!
+nl|Нидерланды|brim,f59a23,ffffff|Тюльпаны тебе!|Велосипед не дам!|nl-NL|Lekker bezig!|Nee, nee, nee!
+be|Бельгия|beret,8a5a33|Вафля твоя!|Ни вафли, ни шоколада!|fr-BE|Bravo !|Oh non !
+at|Австрия|brim,3f7a3a,c8102e|Вальс! Раз-два-три!|У меня НЕТ кенгуру!|de-AT|Bravo!|Nein!
+fi|Финляндия|knit,ffffff,1d4f9f|Айда в сауну!|...Я промолчу.|fi-FI|Hyvä!|Ei, ei, ei!
+no|Норвегия|horn|Викинги гордятся!|Фьорды в шоке!|nb-NO|Ja! Kjempebra!|Nei, nei!
+dk|Дания|horn|Собрал как Лего!|Наступи на Лего!|da-DK|Ja! Flot!|Nej, nej!
+ie|Ирландия|top,2f9a4a,ffd21f|Горшок золота твой!|Удача от тебя ушла!|ga-IE|Maith thú!|Ó, ní hea!|Ма ху!|О, ни ха!
+pt|Португалия|beret,2b2836|Сиууу!|Роналду плачет!|pt-PT|Siuuu!|Não, não!
+vn|Вьетнам|cone,f0d58a|Супчик фо для тебя!|Суп остыл, пока ты думал!|vi-VN|Giỏi quá!|Không!
+th|Таиланд|crown|Саватди! Слон рад!|Слон на тебя обиделся!|th-TH|เก่งมาก!|ไม่ใช่!
+ph|Филиппины|cone,d9a441|Караоке в твою честь!|Караоке без тебя!|fil-PH|Magaling!|Mali! Mali!|Магалинг!|Мали! Мали!
+my|Малайзия|tub,2b2836,ffd21f|Держи дуриан!|Смотри, у меня луна!|ms-MY|Bagus!|Alamak!|Багус!|Аламак!
+sg|Сингапур|ears,e0a030|Чисто и точно!|Штраф за неправильный ответ!|en-SG|Very good!|That is a fine!
+pk|Пакистан|tub,ffffff,0f7a3f|Чай с молоком тебе!|Чай без тебя выпили!|ur-PK|شاباش!|نہیں نہیں!|Шабаш!|Нахи, нахи!
+sa|Саудовская Аравия|keff,e0203a|Верблюд твой, хабиби!|Ялла, думай лучше!|ar-SA|ممتاز يا حبيبي!|لا لا لا!
+za|ЮАР|knit,ffb81c,007a4d|Лев доволен!|Лев уже идёт к тебе!|en-ZA|Lekker, man!|Eish!
+nz|Новая Зеландия|kiwi|Меня узнали! Наконец-то!|Меня вечно забывают!|en-NZ|Sweet as!|Not Australia!
+cl|Чили|brim,f0d58a,e0203a|Горы хлопают!|Я самая длинная, как не узнать?!|es-CL|¡Bacán!|¡Pucha!
+cu|Куба|brim,f0e2b8,26222e|Танцуем сальсу!|Сальсы не будет!|es-CU|¡Azúcar!|¡Ay, no!
+jm|Ямайка|jam|Расслабься, ты прав, мон!|Болт бежит тебя учить!|en-US|Yeah, man!|No, man!
+eg|Египет|neme|Фараон кивнул!|Проклятие фараона на тебе!|ar-EG|برافو!|لا لا لا!
+ge|Грузия|fur,ffffff|Хинкали тебе, генацвале!|Вай! Хинкали не дам!|ka-GE|ყოჩაღ!|ვაიმე, არა!|Кочаг!|Ваймэ, ара!
+cz|Чехия|knit,1d4f9f,e0203a|Кнедлики тебе!|Крот в шоке!|cs-CZ|Výborně!|Ale ne!
+co|Колумбия|brim,f0e2b8,2b2836|Кофе за мой счёт!|Выпей кофе и проснись!|es-CO|¡Qué chévere!|¡Ay, no!
+pe|Перу|knit,e0203a,ffd21f|Лама тебя обожает!|Лама в тебя плюнула!|es-PE|¡Bravo!|¡No, no, no!
+hu|Венгрия|brim,2b2836,e0203a|Гуляш твой!|Кубик Рубика тебе в наказание!|hu-HU|Nagyon jó!|Jaj, ne!
+ro|Румыния|cape|Дракула доволен!|Дракула придёт ночью!|ro-RO|Bravo!|Nu, nu, nu!
+bg|Болгария|flow,3f8f3a,ff8fb0|Розы для тебя!|Я киваю, но это НЕТ!|bg-BG|Браво!|Не, не, не!
+ee|Эстония|knit,2b2836,ffffff|По-о-олучилось...|Не то-о-оропись, думай...|et-EE|Tubli!|Ei, ei, ei!|Тубли!|Эй, эй, эй!
+lt|Литва|knit,2f7a3a,ffd21f|Баскетбол! Очко!|Мяч мимо кольца!|lt-LT|Šaunuolis!|Ne, ne, ne!|Шаунуолис!|Нэ, нэ, нэ!
+is|Исландия|horn|Вулкан салютует!|Холодно. Ледяно.|is-IS|Frábært!|Nei, nei!|Фраубайрт!|Ней, ней!
+bd|Бангладеш|cone,c9a050|Тигр мурчит!|Я не Япония!|bn-BD|শাবাশ!|না, না!|Шабаш!|На, на!
+np|Непал|tub,b5452c,ffffff|Ты на вершине Эвереста!|Мой флаг даже не прямоугольный!|ne-NP|स्याबास!|होइन!|Сьябас!|Хойна!
+lk|Шри-Ланка|crown|Лучший чай твой!|Лев с мечом сердится!|si-LK|නියමයි!|නැහැ!|Ниямай!|Нэхэ!
+ma|Марокко|fez,a02030|Мятный чай, друг!|Верблюд ушёл без тебя!|ar-MA|برافو!|لا لا!
+ng|Нигерия|tub,0f7a3f,ffffff|Нолливуд снимет про тебя кино!|В кино тебя не берём!|en-NG|Correct! Correct!|Ah ah! No!
+ke|Кения|band,c8102e,ffffff|Акуна матата!|Я бегаю быстрее, чем ты думаешь!|sw-KE|Hakuna matata!|Hapana!|Хакуна матата!|Хапана!
+gh|Гана|tub,f0b020,c8102e|Моя чёрная звезда сияет!|Звезда на мне! Чёрная!|ak-GH|Ayekoo!|Daabi!|Айеко!|Дааби!
+et|Эфиопия|flow,3f8f3a,ffd21f|Кофе придумала я!|У меня ещё другой год, а ты спешишь!|am-ET|ጎበዝ!|አይ, አይ!|Гобэз!|Ай, ай!
+sn|Сенегал|band,ffd21f,0f7a3f|Терранга, друг!|Львы Теранги рычат!|fr-FR|Bravo !|Non !
+ae|ОАЭ|keff,1a1822|Небоскрёб в твою честь!|Золотой мороженки не будет!|ar-AE|ممتاز!|لا لا!
+qa|Катар|keff,1a1822|Кубок мира твой!|Кубок не отдам!|ar-QA|ممتاز!|لا لا!
+ve|Венесуэла|crown|Я королева красоты!|Красоту не узнал?!|es-VE|¡Chévere!|¡Ay, no!
+uy|Уругвай|foot|Первый чемпион мира рад!|Я не Аргентина!|es-UY|¡Vamos!|¡No, no!
+lr|Либерия|sail|Корабли гудят!|ОДНА звезда! Считай заново!|en-US|Aye aye, captain!|One star! One!
+tn|Тунис|fez,c8102e|Финики тебе!|Я не Турция!|ar-TN|برافو!|لا لا!
+cy|Кипр|flow,3f8f3a,f59a23|Остров любви тебя любит!|Карта же на флаге!|el-GR|Μπράβο!|Όχι!
+am|Армения|flow,3f8f3a,c8102e|Абрикос тебе, джан!|Вай, джан, ну как так?|hy-AM|Ապրե՛ս!|Ո՜չ, ո՜չ!|Апрэс!|Воч, воч!
+az|Азербайджан|fur,3a3038|Гранат и чай тебе!|Чай остыл, пока ты думал!|az-AZ|Afərin!|Yox, yox!|Афарин!|Йох, йох!
+rs|Сербия|tub,3a3038,3a3038|Джокович подаёт тебе!|Мяч в сетку!|sr-RS|Браво!|Не, не, не!
+hr|Хорватия|foot|Шашечки узнал!|Я же весь в клетку!|hr-HR|Bravo!|Ne, ne, ne!
+lv|Латвия|flow,3f8f3a,ffd21f|Венок тебе на голову!|Шпроты не дам!|lv-LV|Malacis!|Nē, nē!|Малацис!|Нэ, нэ!
+sk|Словакия|brim,2b2836,ffffff|Пошли в Татры!|Я не Словения!|sk-SK|Výborne!|Nie, nie!
+si|Словения|brim,3f7a3a,ffffff|Дракон из Любляны рад!|Я не Словакия!|sl-SI|Odlično!|Ne, ne!
+by|Беларусь|flow,3f8f3a,1d4f9f|Драники твои!|Без драников остался!|be-BY|Малайчына!|Не, не, не!|Малайчына!|Не, не, не!
+iq|Ирак|keff,1a1822|Первая буква написана у меня!|Перечитай глиняную табличку!|ar
+ir|Иран|turb,ffffff|Ковёр-самолёт подан!|Кот на ковре смеётся!|fa-IR|آفرین!|نه نه!|Афарин!|На, на!
+il|Израиль|tub,ffffff,1d4fa8|Хумус твой!|Хумус закончился!|he-IL|כל הכבוד!|לא, לא!
+jo|Иордания|keff,e0203a|Петра открыта для тебя!|Заблудился в Петре!|ar
+ps|Палестина|keff,1a1822|Оливки тебе!|Смотри внимательнее!|ar
+lb|Ливан|tub,3f7a3a,ffffff|Кедр шумит от радости!|Дерево же на флаге!|ar
+sy|Сирия|fez,c8102e|Сладкая пахлава тебе!|Пахлаву не дам!|ar
+kw|Кувейт|keff,1a1822|Мой динар самый дорогой!|Плати динаром!|ar
+bh|Бахрейн|keff,e0203a|Жемчужина тебе!|Я не Катар!|ar
+om|Оман|turb,b5452c|Ладан и финики тебе!|Верблюд качает головой!|ar
+ye|Йемен|turb,1a1822|Кофе мокко отсюда!|Мокко остыл!|ar
+af|Афганистан|turb,8a6a4a|Воздушный змей в небе!|Змей улетел без тебя!|fa-AF|آفرین!|نه نه!|Афарин!|На, на!
+tm|Туркменистан|fur,ffffff|Ахалтекинец ждёт тебя!|Конь ускакал!|tk-TM|Berekella!|Ýok, ýok!|Берекелла!|Йок, йок!
+tj|Таджикистан|tub,1a1822,3f8f3a|Горы Памира твои!|Застрял на перевале!|tg-TJ|Офарин!|Не, не!|Офарин!|Нэ, нэ!
+kp|Северная Корея|tub,3f7a3a,e0203a|Отличная работа!|Я не Южная!|ko-KR|잘했소!|아니오!
+la|Лаос|cone,f0d58a|Миллион слонов рады!|Слоны в шоке!|lo-LA|ເກັ່ງຫຼາຍ!|ບໍ່ແມ່ນ!|Кенг лай!|Бо мэн!
+kh|Камбоджа|crown|Ангкор-Ват на флаге, точно!|Храм же нарисован!|km-KH|ល្អណាស់!|ទេ ទេ!|Лоо на!|Тэ, тэ!
+mm|Мьянма|cone,d9a441|Золотая пагода сияет!|Пагода потускнела!|my-MM|တော်တယ်!|မဟုတ်ဘူး!|То дэ!|Махоп бу!
+bn|Бруней|crown|Султан доволен!|Султан хмурится!|ms-MY|Bagus!|Bukan!|Багус!|Букан!
+tl|Восточный Тимор|band,e0203a,ffd21f|Крокодил улыбнулся!|Крокодил щёлкнул зубами!|pt
+bt|Бутан|crown|Дракон счастлив!|Дракон же на флаге!|dz-BT|ལེགས་ཤོམ!|མེན!|Лекшом!|Мэн!
+mv|Мальдивы|brim,f0e2b8,2f9a9a|Океан у твоих ног!|Ушёл под воду!|en
+al|Албания|tub,ffffff,ffffff|Двуглавый орёл кивает!|Обе головы против!|sq-AL|Bravo!|Jo, jo!|Браво!|Йо, йо!
+ad|Андорра|brim,b5452c,ffd21f|На лыжах с горы!|Упал со склона!|ca-ES|Molt bé!|No, no, no!
+ba|Босния и Герцеговина|fez,a02030|Чевапи тебе!|Звёзды считал?|bs-BA|Bravo!|Ne, ne!|Браво!|Не, не!
+li|Лихтенштейн|crown|Меня заметили!|Да, я маленький!|de-DE|Sehr gut!|Falsch!
+lu|Люксембург|crown|Герцог жмёт руку!|Я не Нидерланды!|de-DE|Gutt gemaach!|Nee, nee!
+mt|Мальта|horn|Рыцарь салютует!|Рыцарь опустил меч!|mt-MT|Prosit!|Le, le!|Просит!|Лэ, лэ!
+md|Молдова|flow,3f8f3a,e0203a|Мамалыга готова!|Я не Румыния!|ro-RO|Bravo!|Nu, nu!
+mc|Монако|top,2b2836,e0203a|Подаю твой лимузин!|Я не Индонезия!|fr
+me|Черногория|tub,e0203a,ffd21f|Отдыхай, ты заслужил!|Мне лень тебе объяснять!|sr-RS|Bravo!|Ne, ne!
+mk|Северная Македония|flow,3f8f3a,ffd21f|Солнце светит тебе!|Солнце зашло!|mk-MK|Браво!|Не, не!|Браво!|Не, не!
+sm|Сан-Марино|must|Самая старая республика рада!|Я внутри Италии!|it-IT|Bravissimo!|No, no, no!
+va|Ватикан|tub,ffffff,ffd21f|Ключи от рая твои!|Ключи не отдам!|it-IT|Optime!|Minime!
+ec|Эквадор|brim,f0e2b8,2b2836|Панама это моя шляпа!|Черепаха и та быстрее!|es
+bo|Боливия|brim,2b2836,8a5a33|Озеро Титикака машет!|Воздуха не хватило?|es
+py|Парагвай|brim,f0d58a,e0203a|Мате тебе!|Мате остыл!|es
+gy|Гайана|band,ffd21f,e0203a|Водопад аплодирует!|Смыло водопадом!|en
+sr|Суринам|flow,3f8f3a,ff8fb0|Джунгли поют!|Заблудился в джунглях!|nl-NL|Heel goed!|Nee, nee!
+pa|Панама|brim,f0e2b8,2b2836|Проход по каналу бесплатно!|Канал закрыт!|es
+cr|Коста-Рика|brim,f0d58a,1d4f9f|Ленивец хлопает... медленно...|Ленивец и тот быстрее!|es
+gt|Гватемала|flow,3f8f3a,74acdf|Птица кетсаль поёт!|Птица улетела!|es
+hn|Гондурас|brim,f0e2b8,1d4f9f|Банан тебе!|Поскользнулся на банане!|es
+ni|Никарагуа|brim,f0d58a,74acdf|Вулканы салютуют!|Вулкан бурчит!|es
+sv|Сальвадор|brim,ffffff,1d4f9f|Лови волну!|Волна накрыла!|es
+bz|Белиз|brim,f0e2b8,2f9a4a|Ныряй в Голубую дыру!|Утонул в дыре!|en
+do|Доминикана|brim,f0e2b8,e0203a|Танцуем бачату!|Наступил мне на ногу!|es
+ht|Гаити|band,e0203a,1d4f9f|Барабаны в твою честь!|Барабаны замолчали!|ht-HT|Trè byen!|Non, non!|Трэ бьен!|Нон, нон!
+tt|Тринидад и Тобаго|flow,e0203a,ffd21f|Карнавал!|Карнавал без тебя!|en
+bs|Багамы|brim,f0e2b8,2f9a9a|Свинка плывёт к тебе!|Свинка уплыла!|en
+bb|Барбадос|shades|Рианна подпевает!|Рианна не споёт!|en
+ag|Антигуа и Барбуда|brim,f0e2b8,e0203a|365 пляжей ждут!|Песок в сандалиях!|en
+dm|Доминика|ears,7a3fa0|Попугай повторяет: молодец!|Я не Доминикана!|en
+gd|Гренада|flow,3f8f3a,b5452c|Щепотка муската тебе!|Чихнул от специй!|en
+kn|Сент-Китс и Невис|sail|Пираты уважают!|За борт!|en
+lc|Сент-Люсия|brim,f0e2b8,74acdf|Две горы кивают!|Горы качают головой!|en
+vc|Сент-Винсент и Гренадины|sail|Парус поднят!|Парус порвался!|en
+dz|Алжир|fez,2f7a3a|Вся Сахара хлопает!|Песок в глазах?|ar
+ly|Ливия|turb,2f7a3a|Оазис найден!|Это был мираж!|ar
+sd|Судан|turb,ffffff|У меня пирамид больше, чем в Египте!|Пирамиды в шоке!|ar
+ss|Южный Судан|band,1a1822,ffd21f|Я самый молодой!|Я новенький, запомни!|en
+mr|Мавритания|turb,74acdf|Самый длинный поезд гудит!|Опоздал на поезд!|ar
+ml|Мали|turb,1d4fa8|Золото Тимбукту твоё!|Заблудился в Тимбукту!|fr
+ne|Нигер|turb,1a1822|Жираф кланяется!|Я не Нигерия!|fr
+td|Чад|turb,ffffff|Не спутал с Румынией!|Я не Румыния!|fr
+bf|Буркина-Фасо|cone,b5452c|Страна честных людей рада!|Честно? Неправильно!|fr
+ci|Кот-д’Ивуар|ears,a0a0a8|Шоколад это я!|Я не Ирландия!|fr
+gn|Гвинея|tub,e0203a,ffd21f|Барабан джембе гремит!|Барабан лопнул!|fr
+gw|Гвинея-Бисау|band,e0203a,ffd21f|Орешек кешью тебе!|Не по зубам орешек!|pt
+gq|Экваториальная Гвинея|crown|Дерево на флаге узнал!|Третья Гвинея, запомни!|es
+gm|Гамбия|knit,e0203a,2f9a4a|Река тебе улыбается!|Унесло течением!|en
+sl|Сьерра-Леоне|crown|Алмаз тебе!|Это была стекляшка!|en
+tg|Того|tub,2f7a3a,ffd21f|Того самого узнал!|Не того выбрал!|fr
+bj|Бенин|crown|Леопард мурчит!|Леопард фыркнул!|fr
+cm|Камерун|ears,d9a441|Неукротимые львы рычат от радости!|Львы недовольны!|fr
+ga|Габон|flow,2f7a3a,ffd21f|Горилла обнимает!|Горилла стучит в грудь!|fr
+cg|Конго|flow,2f7a3a,e0203a|Модники Браззавиля хлопают!|Нас двое, не путай!|fr
+cd|ДР Конго|flow,74acdf,ffd21f|Окапи кивает!|Нас двое, не путай!|fr
+cf|ЦАР|crown|В самом центре Африки!|Мимо центра!|fr
+ao|Ангола|band,1a1822,ffd21f|Антилопа прыгает!|Антилопа ускакала!|pt
+zm|Замбия|crown|Водопад Виктория гремит!|Орёл улетел!|en
+zw|Зимбабве|kiwi|Каменная птица ожила!|Вот тебе триллион долларов... моих!|en
+na|Намибия|brim,d9a441,1d4f9f|Дюны поют!|Застрял в песке!|en
+bw|Ботсвана|ears,8a8a94|Слоны трубят!|Слон наступил на ответ!|tn-BW|Sentle!|Nnyaa!|Сентле!|Ння!
+mz|Мозамбик|band,2f7a3a,ffd21f|Креветки на гриле!|Креветки сгорели!|pt
+mw|Малави|brim,f0d58a,e0203a|Тёплое сердце Африки твоё!|Сердце разбито!|en
+mg|Мадагаскар|ears,8a8a94|Лемур танцует!|Лемур показал язык!|mg-MG|Tsara!|Tsia!|Цара!|Циа!
+tz|Танзания|crown|Килиманджаро машет!|Не дошёл до вершины!|sw-KE|Vizuri sana!|Hapana!|Визури сана!|Хапана!
+ug|Уганда|crown|Журавль танцует!|Журавль отвернулся!|en
+rw|Руанда|crown|Холмов тысяча, а ты один такой!|Тысяча холмов против!|rw-RW|Byiza!|Oya!|Бьиза!|Ойя!
+bi|Бурунди|band,e0203a,2f9a4a|Королевские барабаны гремят!|Барабаны молчат!|rn-BI|Neza!|Oya!|Нэза!|Ойя!
+so|Сомали|turb,74acdf|Верблюжье молоко тебе!|Звезда упала!|so-SO|Waa sax!|Maya!|Ва сах!|Мая!
+dj|Джибути|turb,ffffff|Китовая акула машет!|Тут жарко, а ты мимо!|fr
+er|Эритрея|flow,3f8f3a,ffd21f|Велогонка твоя!|Прокол колеса!|ti-ER|ጽቡቕ!|ኣይፋል!|Цбук!|Айфал!
+ls|Лесото|cone,b5974a|Моя шляпа на флаге!|Шляпа же на флаге!|st-LS|Hantle!|Che!|Хантле!|Че!
+sz|Эсватини|flow,e0203a,ffffff|Раньше я был Свазиленд!|Меня ещё старым именем зовут!|en
+cv|Кабо-Верде|sail|Песня Эворы для тебя!|Ветер унёс ответ!|pt
+st|Сан-Томе и Принсипи|flow,3f8f3a,8a5a33|Какао тебе!|Какао убежало!|pt
+km|Коморы|tub,ffffff,2f7a3a|Иланг-иланг пахнет победой!|Пахнет ошибкой!|fr
+mu|Маврикий|kiwi|Птица додо воскресла!|Додо из-за тебя вымер!|en
+sc|Сейшелы|brim,f0e2b8,2f9a4a|Черепаха даёт пять!|Черепаха обогнала тебя!|en
+fj|Фиджи|flow,3f8f3a,ff8fb0|Регби! Попытка засчитана!|Мяч потерян!|fj-FJ|Vinaka!|Sega!|Винака!|Сенга!
+pg|Папуа — Новая Гвинея|kiwi|Райская птица танцует!|Говорю на 800 языках: НЕТ!|en
+sb|Соломоновы Острова|flow,3f8f3a,ffffff|Мудро, как Соломон!|Соломон бы угадал!|en
+vu|Вануату|band,2f9a4a,ffd21f|Прыжок с вышки удался!|Прыгнул мимо!|en
+ws|Самоа|flow,3f8f3a,e0203a|Первым встретил завтра!|Опоздал на целый день!|sm-WS|Lelei!|Leai!|Лелей!|Леай!
+to|Тонга|crown|Король Тонги доволен!|Кит хвостом махнул!|to-TO|Sai!|ʻIkai!|Сай!|Икай!
+tv|Тувалу|flow,3f8f3a,ffd21f|Точка ТВ это моё!|Канал не найден!|en
+ki|Кирибати|kiwi|Первым встречаю Новый год!|Опоздал на Новый год!|en
+nr|Науру|flow,3f8f3a,ffffff|Обошёл меня за час!|Я крошка, но обидно!|en
+mh|Маршалловы Острова|sail|По звёздам пришёл!|Сбился с курса!|en
+fm|Микронезия|flow,3f8f3a,74acdf|Каменная монета твоя!|Монету не укатишь!|en
+pw|Палау|flow,3f8f3a,e0203a|Плавай с медузами!|Медуза ужалила!|en`.split('\n').forEach(function(x){x=x.split('|');if(x.length==6)x=x.slice(0,5).concat(L[x[5]]);var k=x[0];D[k]=x;N[k]=x[1];K.push(k)});
+var E='Восточная Азия,Восточная Африка,Восточная Европа,Западная Азия,Западная Африка,Западная Европа,Карибское море,Океания,Северная Америка,Северная Африка,Северная Европа,Центральная Азия,Центральная Америка,Центральная Африка,Центральная Европа,Юго-Восточная Азия,Юго-Восточная Европа,Южная Азия,Южная Америка,Южная Африка,Южная Европа'.split(','),Z={};`jp,392,Токио,123,377930,36,138,0,
+fr,250,Париж,68.7,551695,46,2,5,adbedeitlumcesch
+de,276,Берлин,83.5,357114,51,9,5,atbeczdkfrlunlplch
+it,380,Рим,58.9,301336,43,13,20,atfrsmsichva
+ca,124,Оттава,41.7,9984670,60,-95,8,us
+us,840,Вашингтон,342,9372610,38,-97,8,camx
+gb,826,Лондон,69.5,242900,54,-2,10,ie
+br,076,Бразилиа,213,8515767,-10,-55,18,arbocogypypesruyve
+cn,156,Пекин,1407,9706961,35,105,0,afbtmminkznpkpkglamnpkrutjvn
+in,356,Нью-Дели,1464,3287590,20,77,17,bdbtmmcnnppk
+kr,410,Сеул,51.7,100210,37,128,0,kp
+ch,756,Берн,9.1,41284,47,8,5,atfritlide
+tr,792,Анкара,85.9,783562,39,35,3,amazbggegririqsy
+se,752,Стокгольм,10.6,450295,62,15,10,fino
+ua,804,Киев,39.0,603500,49,32,2,byhumdplrorusk
+gr,300,Афины,10.4,131990,39,22,20,albgtrmk
+es,724,Мадрид,49.4,505992,40,-4,20,adfrptma
+mx,484,Мехико,132,1964375,23,-102,8,bzgtus
+ar,032,Буэнос-Айрес,45.9,2780400,-34,-64,18,bobrclpyuy
+au,036,Канберра,27.6,7692024,-27,133,7,
+ru,643,Москва,144,17098242,60,100,2,azbycneefigekzkplvltmnnoplua
+kg,417,Бишкек,7.3,199951,41,75,11,cnkztjuz
+kz,398,Астана,20.8,2724900,48,68,11,cnkgrutmuz
+mn,496,Улан-Батор,3.6,1564110,46,105,0,cnru
+uz,860,Ташкент,37.1,447400,41,64,11,afkzkgtjtm
+pl,616,Варшава,36.4,312679,52,20,14,byczdeltruskua
+id,360,Джакарта,286,1904569,-5,120,15,tlmypg
+nl,528,Амстердам,18.1,41850,52,6,5,bede
+be,056,Брюссель,11.9,30528,51,4,5,frdelunl
+at,040,Вена,9.2,83871,47,13,14,czdehuitlisksich
+fi,246,Хельсинки,5.6,338424,64,26,10,noseru
+no,578,Осло,5.6,323802,62,10,10,fiseru
+dk,208,Копенгаген,6.0,43094,56,10,10,de
+ie,372,Дублин,5.5,70273,53,-8,10,gb
+pt,620,Лиссабон,10.8,92090,40,-8,20,es
+vn,704,Ханой,102,331212,16,108,15,khcnla
+th,764,Бангкок,71.6,513120,15,100,15,mmkhlamy
+ph,608,Манила,117,342353,13,122,15,
+my,458,Куала-Лумпур,36.0,330803,2,112,15,bnidth
+sg,702,Сингапур,6.1,710,1,104,15,
+pk,586,Исламабад,255,881912,30,70,17,afcninir
+sa,682,Эр-Рияд,37.0,2149690,25,45,3,iqjokwomqaaeye
+za,710,Претория,64.7,1221037,-29,24,19,bwlsmznaszzw
+nz,554,Веллингтон,5.3,270467,-41,174,7,
+cl,152,Сантьяго,19.9,756102,-30,-71,18,arbope
+cu,192,Гавана,10.9,109884,22,-80,6,
+jm,388,Кингстон,2.8,10991,18,-78,6,
+eg,818,Каир,118,1002450,27,30,9,illypssd
+ge,268,Тбилиси,3.9,69700,42,44,3,amazrutr
+cz,203,Прага,10.9,78865,50,16,14,atdeplsk
+co,170,Богота,53.4,1141748,4,-72,18,brecpapeve
+pe,604,Лима,34.6,1285216,-10,-76,18,bobrclcoec
+hu,348,Будапешт,9.5,93028,47,20,14,athrrorssksiua
+ro,642,Бухарест,19.0,238391,46,25,16,bghumdrsua
+bg,100,София,6.4,110879,43,25,16,grmkrorstr
+ee,233,Таллин,1.4,45227,59,26,10,lvru
+lt,440,Вильнюс,2.9,65300,56,24,10,bylvplru
+is,352,Рейкьявик,0.392,103000,65,-18,10,
+bd,050,Дакка,176,147570,24,90,17,mmin
+np,524,Катманду,29.6,147181,28,84,17,cnin
+lk,144,Шри-Джаяварденепура-Котте,21.8,65610,7,81,17,in
+ma,504,Рабат,38.4,446550,32,-5,9,dzes
+ng,566,Абуджа,238,923768,10,8,4,bjcmtdne
+ke,404,Найроби,57.5,580367,1,38,1,etsosstzug
+gh,288,Аккра,35.1,238533,8,-2,4,bfcitg
+et,231,Аддис-Абеба,135,1104300,8,38,1,djerkesosssd
+sn,686,Дакар,18.9,196722,14,-14,4,gmgngwmlmr
+ae,784,Абу-Даби,11.5,83600,24,54,3,omsa
+qa,634,Доха,3.0,11586,26,51,3,sa
+ve,862,Каракас,28.5,916445,8,-66,18,brcogy
+uy,858,Монтевидео,3.4,181034,-33,-56,18,arbr
+lr,430,Монровия,5.7,111369,6,-10,4,gncisl
+tn,788,Тунис,12.3,163610,34,9,9,dzly
+cy,196,Никосия,1.4,9251,35,33,20,
+am,051,Ереван,3.1,29743,40,45,3,azgeirtr
+az,031,Баку,10.2,86600,40,48,3,amgeirrutr
+rs,688,Белград,6.5,88361,44,21,16,babghrhumkmero
+hr,191,Загреб,3.9,56594,45,16,16,bahumerssi
+lv,428,Рига,1.8,64559,57,25,10,byeeltru
+sk,703,Братислава,5.4,49037,49,20,14,atczhuplua
+si,705,Любляна,2.1,20273,46,15,14,athrithu
+by,112,Минск,9.1,207600,53,28,2,lvltplruua
+iq,368,Багдад,47.0,438317,33,44,3,irjokwsasytr
+ir,364,Тегеран,92.4,1648195,32,53,17,afamaziqpktrtm
+il,376,Иерусалим (статус спорный),10.1,20770,31,35,3,egjolbpssy
+jo,400,Амман,11.5,89342,31,36,3,iqilpssasy
+ps,275,Рамалла (временно),5.4,6220,32,35,3,ilegjo
+lb,422,Бейрут,5.8,10452,34,36,3,ilsy
+sy,760,Дамаск,25.6,185180,35,38,3,iqiljolbtr
+kw,414,Эль-Кувейт,4.9,17818,30,46,3,iqsa
+bh,048,Манама,1.6,765,26,51,3,
+om,512,Маскат,5.5,309500,21,57,3,saaeye
+ye,887,Сана,41.8,527968,15,48,3,omsa
+af,004,Кабул,43.8,652230,33,65,17,irpktmuztjcn
+tm,795,Ашхабад,7.6,488100,40,60,11,afirkzuz
+tj,762,Душанбе,10.8,143100,39,71,11,afcnkguz
+kp,408,Пхеньян,26.6,120538,40,127,0,cnkrru
+la,418,Вьентьян,7.9,236800,18,105,15,mmkhcnthvn
+kh,116,Пномпень,17.8,181035,13,105,15,lathvn
+mm,104,Нейпьидо,54.9,676578,22,98,15,bdcninlath
+bn,096,Бандар-Сери-Бегаван,0.466,5765,4,115,15,my
+tl,626,Дили,1.4,14874,-9,126,15,id
+bt,064,Тхимпху,0.797,38394,28,90,17,cnin
+mv,462,Мале,0.53,300,3,73,17,
+al,008,Тирана,2.3,28748,41,20,16,megrmk
+ad,020,Андорра-ла-Велья,0.0829,468,42,2,20,fres
+ba,070,Сараево,3.1,51209,44,18,16,hrmers
+li,438,Вадуц,0.041,160,47,10,5,atch
+lu,442,Люксембург,0.687,2586,50,6,5,befrde
+mt,470,Валлетта,0.58,316,36,15,20,
+md,498,Кишинёв,2.4,33846,47,29,2,roua
+mc,492,Монако,0.0383,2.02,44,7,5,fr
+me,499,Подгорица,0.623,13812,42,19,16,albahrrs
+mk,807,Скопье,1.8,25713,42,22,16,albggrrs
+sm,674,Сан-Марино,0.0341,61,44,12,20,it
+va,336,Ватикан,0.0009,0.44,42,12,20,it
+ec,218,Кито,18.3,276841,-2,-78,18,cope
+bo,068,Сукре,12.6,1098581,-17,-65,18,arbrclpype
+py,600,Асунсьон,7.0,406752,-23,-58,18,arbobr
+gy,328,Джорджтаун,0.836,214969,5,-59,18,brsrve
+sr,740,Парамарибо,0.64,163820,4,-56,18,brgy
+pa,591,Панама,4.6,75417,9,-80,12,cocr
+cr,188,Сан-Хосе,5.2,51100,10,-84,12,nipa
+gt,320,Гватемала,18.7,108889,16,-90,12,bzsvhnmx
+hn,340,Тегусигальпа,11.0,112492,15,-86,12,gtsvni
+ni,558,Манагуа,7.0,130373,13,-85,12,crhn
+sv,222,Сан-Сальвадор,6.4,21041,14,-89,12,gthn
+bz,084,Бельмопан,0.423,22966,17,-89,12,gtmx
+do,214,Санто-Доминго,11.5,48671,19,-71,6,ht
+ht,332,Порт-о-Пренс,11.9,27750,19,-72,6,do
+tt,780,Порт-оф-Спейн,1.4,5130,11,-61,6,
+bs,044,Нассау,0.403,13943,24,-76,6,
+bb,052,Бриджтаун,0.283,430,13,-60,6,
+ag,028,Сент-Джонс,0.0942,442,17,-62,6,
+dm,212,Розо,0.0659,751,15,-61,6,
+gd,308,Сент-Джорджес,0.117,344,12,-62,6,
+kn,659,Бастер,0.0469,261,17,-63,6,
+lc,662,Кастри,0.18,616,14,-61,6,
+vc,670,Кингстаун,0.0999,389,13,-61,6,
+dz,012,Алжир,47.4,2381741,28,3,9,tnlynemrmlma
+ly,434,Триполи,7.5,1759540,25,17,9,dztdegnesdtn
+sd,729,Хартум,51.7,1886068,15,30,9,cftdegeretlyss
+ss,728,Джуба,12.2,619745,7,30,13,cfcdetkesdug
+mr,478,Нуакшот,5.3,1030700,20,-12,4,dzmlsn
+ml,466,Бамако,25.2,1240192,17,-4,4,dzbfgncimrnesn
+ne,562,Ниамей,27.9,1267000,16,8,4,dzbjbftdlymlng
+td,148,Нджамена,21.0,1284000,15,19,13,cmcflynengsd
+bf,854,Уагадугу,24.1,272967,13,-2,4,bjcighmlnetg
+ci,384,Ямусукро,32.7,322463,8,-5,4,bfghgnlrml
+gn,324,Конакри,15.1,245857,11,-10,4,cigwlrmlsnsl
+gw,624,Бисау,2.2,36125,12,-15,4,gnsn
+gq,226,Сьюдад-де-ла-Пас,1.9,28051,2,10,13,cmga
+gm,270,Банжул,2.8,10689,13,-17,4,sn
+sl,694,Фритаун,8.8,71740,8,-12,4,gnlr
+tg,768,Ломе,8.6,56785,8,1,4,bjbfgh
+bj,204,Порто-Ново,14.8,112622,10,2,4,bfnengtg
+cm,120,Яунде,29.9,475442,6,12,13,cftdcggqgang
+ga,266,Либревиль,2.6,267668,-1,12,13,cmcggq
+cg,178,Браззавиль,6.5,342000,-1,15,13,aocmcfcdga
+cd,180,Киншаса,113,2344858,0,25,13,aobicfcgrwsstzugzm
+cf,140,Банги,5.5,622984,7,21,13,cmtdcdcgsssd
+ao,024,Луанда,39.0,1246700,-12,18,13,cgcdzmna
+zm,894,Лусака,21.9,752612,-15,30,1,aobwcdmwmznatzzw
+zw,716,Хараре,17.0,390757,-20,30,1,bwmzzazm
+na,516,Виндхук,3.1,825615,-22,17,19,aobwzazm
+bw,072,Габороне,2.6,582000,-22,24,19,nazazmzw
+mz,508,Мапуту,35.6,801590,-18,35,1,mwzasztzzmzw
+mw,454,Лилонгве,22.2,118484,-14,34,1,mztzzm
+mg,450,Антананариву,32.7,587041,-20,47,1,
+tz,834,Додома,70.5,945087,-6,35,1,bicdkemwmzrwugzm
+ug,800,Кампала,51.4,241550,1,32,1,cdkerwsstz
+rw,646,Кигали,14.6,26338,-2,30,1,bicdtzug
+bi,108,Гитега,14.4,27834,-4,30,1,cdrwtz
+so,706,Могадишо,19.7,637657,10,49,1,djetke
+dj,262,Джибути,1.2,23200,12,43,1,eretso
+er,232,Асмэра,3.6,117600,15,39,1,djetsd
+ls,426,Масеру,2.4,30355,-30,28,19,za
+sz,748,Мбабане,1.3,17364,-26,32,19,mzza
+cv,132,Прая,0.527,4033,16,-24,4,
+st,678,Сан-Томе,0.24,964,1,7,13,
+km,174,Морони,0.883,1862,-12,44,1,
+mu,480,Порт-Луи,1.2,2040,-20,58,1,
+sc,690,Виктория,0.123,452,-5,56,1,
+fj,242,Сува,0.933,18272,-18,175,7,
+pg,598,Порт-Морсби,10.8,462840,-6,147,7,id
+sb,090,Хониара,0.839,28896,-8,159,7,
+vu,548,Порт-Вила,0.335,12189,-16,167,7,
+ws,882,Апиа,0.219,2842,-14,-172,7,
+to,776,Нукуалофа,0.104,747,-20,-175,7,
+tv,798,Фунафути,0.00949,26,-8,178,7,
+ki,296,Южная Тарава,0.136,811,1,173,7,
+nr,520,Ярен,0.012,21,-1,167,7,
+mh,584,Маджуро,0.0363,181,9,168,7,
+fm,583,Паликир,0.114,702,7,158,7,
+pw,585,Нгерулмуд,0.0177,459,8,134,7,`.split('\n').forEach(function(x){x=x.split(',');Z[x[0]]=x});
+var W=['it mx','in ir ne tj','ro td ad md','id mc','nl lu','ie ci','eg iq sy ye','sn ml gn cm','ru sk si rs','sv ni hn','co ec ve','jo ps sd kw ae','at lv','bh qa','so fm','ht li','no is fo'];var A=['Кто я?','Угадай меня!','Как меня зовут?'];
+var $=function(i){return document.getElementById(i)},R=function(a){return a[Math.floor(Math.random()*a.length)]},M=function(a){a=a.slice();for(var i=a.length;i>1;){var j=Math.floor(Math.random()*i--),t=a[i];a[i]=a[j];a[j]=t}return a},F={},I='#1a1822',best=[0,0].map(function(q,i){try{return +localStorage.getItem('best'+i)||0}catch(e){return 0}}),mode=0,n,h,used;
+var P=function(d,c,x){return '<path d="'+d+'" fill="'+(c||'none')+'" '+(x||'')+'/>'},O=function(x,y,a,b,c){return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+a+'" ry="'+b+'" fill="'+c+'"/>'},X=function(a,f){return a.map(f).join('')};
+var H={
+kalp:function(){return P('M-62 0C-50-55-20-88 0-95 20-88 50-55 62 0Z','#fffdf5')+X([-28,0,28],function(x){return P('M'+x+'-32q-20-22 0-22 20 0 0 22',0,'stroke="#c8323a"')})+P('M-78 10Q0-40 78 10L66-14Q0-54-66-14Z','#26222e')+O(0,-100,5,8,'#26222e')},
+tub:function(a,b){return P('M-60 5L-52-34Q0-56 52-34L60 5Q0-20-60 5Z',a)+X([-34,0,34],function(x){return P('M'+x+'-34l8 11-8 11-8-11Z',b,'stroke="none"')})},
+mong:function(){return P('M-50-5Q-34-50 0-84 34-50 50-5Z','#1f5fae')+O(0,-86,8,8,'#e0203a')+P('M-68 12Q-74-16-30-22 0-32 30-22 74-16 68 12 0-14-68 12Z','#8a5a33')},
+fur:function(a){return P('M-66 14Q-86-66 0-68 86-66 66 14 0-16-66 14Z',a)+X([-36,-12,12,36],function(x){return P('M'+x+'-46q8 9 0 18',0,'stroke-width="4"')})},
+band:function(a,b){return P('M-74 14Q0-20 74 14L80-4Q0-40-80-4Z',a)+O(0,-12,9,9,b)+P('M76 2l30-14-6 18 10 14-34-10Z',a)},
+beret:function(a){return P('M-66 6Q-100-46-10-50 92-46 62 8 0-18-66 6Z',a)+P('M-4-50l4-14',0,'stroke-width="8"')},
+brim:function(a,b){return P('M-44 0Q-44-58-14-50 0-42 14-50 44-58 44 0Z',a)+P('M-43-8Q0-18 43-8',0,'stroke="'+b+'" stroke-width="11"')+P('M-104-12Q0 18 104-12 70 20 0 20-70 20-104-12Z',a)},
+somb:function(a,b){return P('M-34 0Q-28-72 0-74 28-72 34 0Z',a)+P('M-33-10Q0 0 33-10',0,'stroke="'+b+'" stroke-width="10"')+P('M-122-26Q-80 0 0 0 80 0 122-26 90 26 0 26-90 26-122-26Z',a)},
+top:function(a,b){return P('M-40 4L-44-70H44L40 4Z',a)+P('M-41-10H41',0,'stroke="'+b+'" stroke-width="13"')+P('M-70 4Q0 16 70 4',0,'stroke-width="13" stroke-linecap="round"')},
+fez:function(a){return P('M-50 4L-36-56H36L50 4Q0-12-50 4Z',a)+P('M0-56Q50-60 54-22',0)+O(54,-14,6,11,'#1a1822')},
+cone:function(a){return P('M-94 14L0-66 94 14Q0 34-94 14Z',a)},
+knit:function(a,b){return P('M-62 4Q-60-64 0-64 60-64 62 4Z',a)+P('M-68 8Q0-18 68 8L66-14Q0-40-66-14Z',b)+O(0,-72,16,16,b)},
+jam:function(){return P('M-66 6Q-96-72 0-72 96-72 66 6 0-18-66 6Z','#1f8a3a')+P('M-76-22Q0-46 76-22',0,'stroke="#ffd21f" stroke-width="13"')+P('M-70-4Q0-28 70-4',0,'stroke="#e0203a" stroke-width="13"')},
+horn:function(){return P('M-56-6Q-104-20-92-72-70-40-44-34ZM56-6Q104-20 92-72 70-40 44-34Z','#fff6e0')+P('M-62 8Q-56-54 0-54 56-54 62 8 0-14-62 8Z','#a9b0bf')+P('M0-54V-8',0,'stroke-width="9"')},
+flow:function(a,b){return X([-68,-46,-23,0,23,46,68],function(x){return O(x,x*x/330-14,15,11,a)})+X([-57,-34,-11,11,34,57],function(x){return O(x,x*x/330-16,9,9,b)})},
+bull:function(){return P('M-60 6Q-92-10-74-34-56-30-48-42 0-58 48-42 56-30 74-34 92-10 60 6 0-16-60 6Z','#1a1822')+P('M-44-18Q0-30 44-18',0,'stroke="#ffd21f"')},
+crown:function(){return P('M-54 4L-62-48-30-26 0-66 30-26 62-48 54 4Q0-12-54 4Z','#ffd21f')+O(0,-20,7,7,'#e0203a')},
+ears:function(a){return O(-62,-6,25,25,a)+O(62,-6,25,25,a)},
+turb:function(a){return P('M-68 12Q-88-60 0-62 88-60 68 12 0-22-68 12Z',a)+P('M-66 0Q-10-10 34-58M-70-24Q-34-28-4-60M62 0Q30-16 14-34',0)},
+keff:function(a){return P('M-96 90Q-116-46 0-52 116-46 96 90L74 84Q92 0 0-8-92 0-74 84Z','#fffdf5')+P('M-72-12Q0-50 72-12',0,'stroke="'+a+'" stroke-width="11"')},
+foot:function(){return O(0,-46,33,33,'#fff')+P('M0-60l14 10-5 16h-18l-5-16Z','#1a1822')+P('M0-60V-79M14-50l17-6M9-34l11 14M-9-34l-11 14M-14-50l-17-6',0)},
+kiwi:function(){return O(-4,-38,34,25,'#8a5a33')+O(30,-60,15,14,'#8a5a33')+P('M43-60L76-48',0,'stroke="#e0b060" stroke-width="6"')+O(33,-63,3,3,'#1a1822')+P('M-10-14V4M8-14V4',0)},
+sail:function(){return P('M-46-8Q-78-56 0-56 78-56 46-8Z','#fff')+P('M-54 4Q0-14 54 4L52-16Q0-32-52-16Z','#1d3f8f')},
+neme:function(){return P('M-88 96Q-112-44 0-50 112-44 88 96L66 88Q88 0 0-12-88 0-66 88Z','#ffd21f')+X([10,38,66],function(y){return P('M-99 '+y+'l25 5M99 '+y+'l-25 5',0,'stroke="#1d4fa8" stroke-width="10"')})+O(0,-38,8,13,'#e0203a')},
+must:function(){return P('M0 106C20 96 42 112 60 94 56 132 20 134 0 118-20 134-56 132-60 94-42 112-20 96 0 106Z','#1a1822')},
+cape:function(){return P('M-20 116l8 0-4 16ZM12 116l8 0-4 16Z','#fff','stroke-width="3"')+P('M-60 10Q-30-30 0-2 30-30 60 10 30-54 0-56-30-54-60 10Z','#1a1822')},
+shades:function(){return P('M6 44L72 40C74 84 50 96 34 92 12 88 6 64 6 44ZM-6 44L-72 40C-74 84-50 96-34 92-12 88-6 64-6 44Z','#1a1822')+P('M-94 48H94M26 72L46 50M-50 72L-30 50',0)+P('M26 72L46 50M-50 72L-30 50',0,'stroke="#8fa3c4"')}};
+function hat(k){var a=D[k][2].split(',');return '<g class="h"><g transform="translate(0-80)" stroke="'+I+'" stroke-width="5" stroke-linejoin="round">'+H[a[0]](a[1]&&'#'+a[1],a[2]&&'#'+a[2])+'</g></g>'}
+var Y=window.speechSynthesis;function say(k,ok){if(!on||!Y)return;try{Y.cancel();var d=D[k],l=d[5],v=Y.getVoices(),has=v.some(function(q){return q.lang.slice(0,2)==l.slice(0,2)}),ru=!has&&d[8],u=new SpeechSynthesisUtterance(d[ok?(ru?8:6):(ru?9:7)]);u.lang=ru?'ru-RU':l;u.pitch=1.15;u.rate=1;u.volume=1;setTimeout(function(){if(on)Y.speak(u)},ok?260:480)}catch(e){}}
+var C,on=1;function S(a,d,w,v){if(on)try{if(!C){if(navigator.audioSession)navigator.audioSession.type='playback';C=new(window.AudioContext||window.webkitAudioContext)()}C.resume();a.forEach(function(f,i){var o=C.createOscillator(),g=C.createGain(),t=C.currentTime+.02+i*d;o.type=w||'triangle';o.frequency.value=f;g.gain.setValueAtTime(v||.25,t);g.gain.exponentialRampToValueAtTime(.001,t+d*2);o.connect(g);g.connect(C.destination);o.start(t);o.stop(t+d*2)})}catch(e){}}
+$('v').onclick=function(){on=!on;if(!on&&Y)Y.cancel();this.textContent=on?'🔊':'🔇';S([660],.1)};
+var AF;function all(){return AF=AF||fetch('flags.json').then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(e){AF=0;throw e})}
+function load(k){return F[k]=F[k]||all().then(function(q){return q[k]}).catch(function(e){F[k]=0;throw e})}
+function ball(f,m,k){var e=[-37,37].map(function(x){return m=='j'?'<path d="M'+(x-23)+'-6q23-60 46 0" fill="none" stroke="'+I+'" stroke-width="16" stroke-linecap="round"/><path d="M'+(x-23)+'-6q23-60 46 0" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>':'<ellipse cx="'+x+'" cy="-16" rx="22" ry="28" fill="#fff" stroke="'+I+'" stroke-width="5"/>'+(m=='a'?'<path d="M'+(x<0?'-64-50L-8-22V-50Z':'64-50L8-22V-50Z')+'" fill="'+I+'"/>':'')}).join('');
+$('b').innerHTML='<svg viewBox="-130 -182 260 298"><defs><clipPath id="ck"><circle r="100"/></clipPath></defs><ellipse cy="102" rx="90" ry="10" opacity=".25"/><g class="'+m+'"><g clip-path="url(#ck)">'+f.replace('<svg','<svg x="-101" y="-101" width="202" height="202"')+'</g><circle r="100" fill="none" stroke="'+I+'" stroke-width="7"/>'+e+(m?hat(k):'')+'</g></svg>'}
+function hud(){$('l').textContent='Жизни: '+'❤️'.repeat(h)+'🤍'.repeat(3-h);$('p').textContent='Очки: '+n}
+function btn(t,f,c,q){var b=document.createElement('button');b.textContent=t;b.className=c||'';b.onclick=f;$(q||'o').appendChild(b);return b}
+var EZ='sg mc dj lu sm va gt pa kw tn dz ad il ps gw st br mx sv';function left(){return K.filter(function(k){return used.indexOf(k)<0&&!(mode&&EZ.indexOf(k)>=0)})}
+function pool(){var z=used.length<8?23:used.length<22?50:used.length<45?76:K.length;var b=left(),a=b.filter(function(k){return K.indexOf(k)<z});return a.length?a:b}
+function next(){if(!h||!left().length)return end();show(R(pool()))}
+var GR='<svg viewBox="0 0 512 512"><path fill="#b9bfcc" d="M0 0h512v512H0z"/><text x="256" y="440" text-anchor="middle" font-size="190" font-weight="900" font-family="system-ui,sans-serif" fill="#5b6275">?</text></svg>';
+function view(a){['s','b','o'].forEach(function(q){$(q).style.display=a?'none':''});$('i').hidden=!a;window.scrollTo(0,0)}
+var MAP;function world(){return MAP=MAP||fetch('map.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(t){var s=t.transform.scale,o=t.transform.translate,a=t.arcs.map(function(q){var x=0,y=0;return q.map(function(p){x+=p[0];y+=p[1];return[x*s[0]+o[0],-(y*s[1]+o[1])]})});return t.objects.countries.geometries.map(function(g){var d='';(g.type=='Polygon'?[g.arcs]:g.arcs).forEach(function(P){P.forEach(function(ring){var prev=null;ring.forEach(function(i){var l=i<0?a[~i].slice().reverse():a[i];l.forEach(function(p,j){if(prev&&!j)return;var cut=!prev||Math.abs(p[0]-prev[0])>180;d+=(cut?'M':'L')+p[0].toFixed(1)+' '+p[1].toFixed(1);prev=p})})})});return{id:+g.id,d:d}})}).catch(function(e){MAP=0;throw e})}
+function num(x){return String(x).replace(/\B(?=(\d{3})+$)/g,'\u00a0')}
+function about(k){var z=Z[k],p=+z[3],a=+z[4],nb=(z[8].match(/../g)||[]).map(function(q){return N[q]}),la=+z[5],lo=+z[6],zoom=0;view(1);$('n').innerHTML='';btn('Дальше',next,'w','n');
+$('i').innerHTML='<h3>'+N[k]+'</h3><div id="m"></div>'+[['Столица',z[2]],['Где находится',E[z[7]]],['Население',p>=1?z[3].replace('.',',')+' млн человек':p>=.001?num(Math.round(p*1000))+' тыс. человек':'меньше тысячи человек'],['Площадь',(a<10?String(a).replace('.',','):num(a))+' км²'],['Соседи',nb.length?nb.join(', '):'Соседей по суше нет']].map(function(q){return '<p><b>'+q[0]+'</b>'+q[1]+'</p>'}).join('')+'<small>Нажми на карту, чтобы приблизить. Население: Всемирный банк, 2025.</small>';
+world().then(function(w){if(!$('m'))return;function draw(){var W1=zoom?70:360,H1=zoom?46:142,x=zoom?Math.max(-180,Math.min(180-W1,lo-W1/2)):-180,y=zoom?-la-H1/2:-84,q=W1/360;$('m').innerHTML='<svg viewBox="'+[x,y,W1,H1].join(' ')+'"><rect x="-180" y="-110" width="360" height="220" fill="#8fd0f5"/>'+w.map(function(g){var me=g.id==+z[1];return '<path d="'+g.d+'" fill="'+(me?'#e0203a':'#f3e6c0')+'" stroke="#8a7a50" stroke-width="'+.5*q+'"/>'}).join('')+'<circle cx="'+lo+'" cy="'+-la+'" r="'+11*q+'" fill="none" stroke="#e0203a" stroke-width="'+3*q+'"/><circle cx="'+lo+'" cy="'+-la+'" r="'+2.5*q+'" fill="#e0203a" stroke="#fff" stroke-width="'+q+'"/></svg>'}draw();$('m').onclick=function(){zoom=!zoom;draw()}}).catch(function(){if($('m'))$('m').textContent='Карта не загрузилась.'})}
+function show(k){load(k).then(function(f){used.push(k);load(R(pool().concat(k))).catch(function(){});hud();view(0);if(mode){$('s').innerHTML='<div><small>Моя столица</small>'+Z[k][2]+'</div>';ball(GR,'',k)}else{$('s').textContent=R(A);ball(f,'',k)}$('o').innerHTML=$('n').innerHTML='';var z=used.length<9?23:used.length<23?50:used.length<46?76:K.length,o=M(K.slice(0,z).filter(function(x){return x!=k&&!W.some(function(w){return w.indexOf(x)>=0&&w.indexOf(k)>=0})})).slice(0,3).concat(k),done=0,bs=M(o).map(function(x){var b=btn(N[x],function(){if(done)return;done=1;var ok=x==k;if(ok){n++;S([523,659,784],.08)}else{h--;S([190,260,190,260,150],.09,'square',.09)}hud();$('s').innerHTML='<div>'+D[k][ok?6:7]+'<small>'+D[k][ok?3:4]+'</small></div>';say(k,ok);ball(f,ok?'j':'a',k);bs.forEach(function(q){if(q.k==k)q.className='ok'});if(!ok)b.className='no';btn('О стране',function(){about(k)},'','n');btn('Дальше',next,'','n')});b.k=x;return b})}).catch(function(){$('s').textContent='Флаг не загрузился. Проверь интернет.';$('o').innerHTML='';$('n').innerHTML='';btn('Ещё раз',function(){show(k)},'w')})}
+function menu(){btn('Флаги',function(){mode=0;go()});btn('Столицы',function(){mode=1;go()})}
+function go(){if(Y&&on)try{var u=new SpeechSynthesisUtterance(' ');u.volume=0;Y.speak(u)}catch(e){}S([330,494,659],.07);n=0;h=3;used=[];show(R(['jp','ca','br','fr','it','kg']))}
+function end(){view(0);$('n').innerHTML='';var r=n>best[mode];S(r?[523,659,784,1047,784,1047]:[523,440,349,262],.13);best[mode]=Math.max(best[mode],n);try{localStorage.setItem('best'+mode,best[mode])}catch(e){}$('s').textContent=(n<6?'Атлас по тебе скучает!':n<16?'Неплохо, путешественник!':n<60?'Ты знаешь мир!':'Легенда флагов!')+' Очки: '+n;$('p').textContent=(r?'Новый рекорд: ':'Рекорд: ')+best[mode];$('o').innerHTML='';menu();btn('Позвать друга',function(){var t=(mode?'Столицы':'Флаги')+': мой счёт '+n+' из '+(mode?176:195)+'. А ты?',u=location.href.split(/[?#]/)[0],b=this;if(navigator.share)navigator.share({text:t,url:u}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(t+' '+u).then(function(){b.textContent='Ссылка скопирована'}).catch(function(){b.textContent=u});else b.textContent=u},'w')}
+n=0;h=3;hud();$('s').textContent='Угадай, кто я!';load('kg').then(function(f){ball(f,' ','kg')}).catch(function(){});menu()})()</script>
+</main><footer>Мультики про эти шарики:<br><a href="https://www.instagram.com/kalpakball/">Instagram</a> <a href="https://www.youtube.com/@KalpakBall">YouTube</a></footer>
+</body></html>
